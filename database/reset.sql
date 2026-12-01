@@ -1,0 +1,15 @@
+USE cone_vanille;
+
+DROP TABLE IF EXISTS shop_has_category;
+DROP TABLE IF EXISTS order_item;
+DROP TABLE IF EXISTS customer_order;
+DROP TABLE IF EXISTS product;
+DROP TABLE IF EXISTS favorite;
+DROP TABLE IF EXISTS review;
+DROP TABLE IF EXISTS shop_image;
+DROP TABLE IF EXISTS customer_profile;
+DROP TABLE IF EXISTS shop;
+DROP TABLE IF EXISTS category;
+DROP TABLE IF EXISTS user;
+DROP TABLE IF EXISTS city;
+DROP TABLE IF EXISTS province;
