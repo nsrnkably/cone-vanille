@@ -72,11 +72,6 @@ class Router
     private function notFound(): void
     {
         http_response_code(404);
-        $view = __DIR__ . '/../Views/errors/404.php';
-        if (is_file($view)) {
-            require $view;
-        } else {
-            echo 'Page introuvable';
-        }
+        View::render('errors/404', ['title' => 'Page introuvable']);
     }
 }

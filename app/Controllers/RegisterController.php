@@ -1,9 +1,12 @@
 <?php
-class RegisterController
+class RegisterController extends Controller
 {
     public function form(): void
     {
-        echo "Formulaire d'inscription (à compléter)";
+        $this->render('auth/register', [
+            'title' => 'Créer un compte',
+            'test'  => '<script>alert("XSS")</script>',
+        ]);
     }
 
     public function store(): void
