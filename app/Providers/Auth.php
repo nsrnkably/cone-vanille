@@ -24,6 +24,22 @@ class Auth
         return isset($_SESSION['user_id']);
     }
 
+    // Récupère l'identifiant de l'utilisateur connecté.
+    static public function id(): ?int
+    {
+        return $_SESSION['user_id'] ?? null;
+    }
+
+    // Récupère les informations de l'utilisateur connecté.
+    static public function user(): ?array
+    {
+        if (!self::check()) {
+            return null;
+        }
+
+        return User::find(self::id());
+    }
+
     // Récupère le rôle de l'utilisateur connecté.
     static public function getRole(): ?string
     {
