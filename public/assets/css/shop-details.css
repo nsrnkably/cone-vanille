@@ -1,0 +1,533 @@
+/* Styles de la page de détails d'une crèmerie. */
+.shop-detail,
+.shop-reviews {
+  --detail-border: color-mix(in srgb, var(--color-chocolate-brown) 16%, transparent);
+  --detail-surface: color-mix(in srgb, var(--color-white) 55%, transparent);
+  line-height: 1.65;
+}
+
+.shop-detail .shop-detail__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  padding-block: 8px 28px;
+  border-bottom: 2px solid var(--color-mint-green);
+}
+
+body.dark .shop-detail .shop-detail__header {
+    border-bottom-color: var(--color-glacier-blue);
+}
+
+.shop-detail .shop-detail__title {
+  flex: 1 1 100%;
+  margin: 0;
+  font-family: var(--font-family-title);
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.shop-detail .shop-detail__favorite-form {
+  margin: 0;
+}
+
+/* Aligne « Modifier la crèmerie » et « Ajouter aux favoris » dans l'en-tête. */
+.shop-detail .shop-detail__header > favorite-toggle {
+  display: flex;
+  align-items: center;
+}
+
+.shop-detail .shop-detail__header > favorite-toggle .shop-detail__favorite-form {
+  display: flex;
+  align-items: center;
+}
+
+.shop-detail .shop-detail__favorite-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 12px 22px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--color-mint-green);
+  color: var(--color-sweet-cream);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Lien pour Écrire un avis. */
+.shop-reviews .shop-reviews__create-link {
+  display: inline-block;
+  width: fit-content;
+  min-width: 0;
+  min-height: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-mint-green);
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Survol des liens en mode clair. */
+.shop-reviews .shop-reviews__create-link:hover,
+.shop-detail .shop-detail__edit-link:hover {
+  color: var(--color-dark-mint-green);
+}
+
+/* Lien pour modifier la crèmerie. */
+.shop-detail .shop-detail__edit-link {
+  color: var(--color-mint-green);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.shop-detail__favorite-form[action$="/delete"] .shop-detail__favorite-button {
+  background: var(--color-strawberry-red);
+  color: var(--color-white);
+}
+
+/* Survol du bouton des favoris. */
+.shop-detail .shop-detail__favorite-button:hover {
+  background: var(--color-dark-mint-green);
+  color: var(--color-sweet-cream);
+}
+
+.shop-detail__favorite-form[action$="/delete"] .shop-detail__favorite-button:hover {
+  background: var(--color-dark-cherry);
+}
+
+.shop-detail .shop-detail__section {
+  margin-block: 28px;
+}
+
+.shop-detail .shop-detail__section-title,
+.shop-reviews .shop-reviews__title {
+  margin: 0 0 16px;
+  font-family: var(--font-family-title);
+  font-size: clamp(30px, 3.5vw, 40px);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.shop-detail .shop-detail__address .shop-detail__section-title,
+.shop-detail .shop-detail__section--description .shop-detail__section-title,
+.shop-detail .shop-detail__section--categories .shop-detail__section-title {
+  color: var(--color-mint-green);
+}
+
+.shop-detail .shop-detail__address,
+.shop-detail .shop-detail__section--description,
+.shop-detail .shop-detail__section--categories {
+  padding: 24px;
+  border: 1px solid var(--detail-border);
+  border-left: 4px solid var(--color-mint-green);
+  border-radius: 12px;
+  background: var(--color-white);
+}
+
+.shop-detail .shop-detail__figure {
+  display: flex;
+  margin: 0;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--color-dark-mint-green);
+  border-radius: 12px;
+  background: var(--color-white);
+}
+
+.shop-detail .shop-detail__description {
+  max-width: 62ch;
+  margin: 0;
+}
+
+/* On retire les puces et le retrait des listes. */
+.shop-detail .shop-detail__gallery,
+.shop-detail .shop-detail__categories,
+.shop-reviews .shop-reviews__list {
+  padding: 0;
+  list-style: none;
+}
+
+.shop-detail .shop-detail__gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 24px;
+  margin: 0;
+}
+
+.shop-detail .shop-detail__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--color-dark-mint-green);
+}
+
+.shop-detail .shop-detail__caption {
+  margin: 0;
+  padding: 16px 20px;
+  font-size: var(--font-size-text-normal);
+  line-height: 1.5;
+}
+
+.shop-detail .shop-detail__categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+}
+
+.shop-detail .shop-detail__category {
+  padding: 6px 14px;
+  border: 1px solid var(--color-dark-mint-green);
+  border-radius: 999px;
+  background: var(--color-sweet-cream);
+  color: var(--color-chocolate-brown);
+  font-size: var(--font-size-text-normal);
+  font-weight: 700;
+}
+
+.shop-reviews {
+  --detail-surface: var(--color-white);
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 2px solid var(--color-dark-mint-green);
+}
+
+.shop-reviews .shop-reviews__summary,
+.shop-reviews .shop-reviews__empty,
+.shop-reviews .shop-reviews__list {
+  margin: 0 0 24px;
+}
+
+.shop-reviews .shop-reviews__summary {
+  display: inline-block;
+  padding: 4px 0 4px 12px;
+  border-left: 4px solid var(--color-vanilla-yellow);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-chocolate-brown);
+  font-weight: 700;
+}
+
+.shop-reviews .shop-reviews__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 20px;
+}
+
+.shop-reviews .shop-reviews__item {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--color-dark-mint-green);
+  border-radius: 14px;
+  background: var(--detail-surface);
+}
+
+.shop-reviews .shop-reviews__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 6px 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--detail-border);
+}
+
+.shop-reviews .shop-reviews__author,
+.shop-reviews .shop-reviews__rating {
+  margin: 0;
+  font-weight: 700;
+}
+
+.shop-reviews .shop-reviews__rating {
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: var(--color-vanilla-yellow);
+  color: var(--color-chocolate-brown);
+  white-space: nowrap;
+}
+
+.shop-reviews .shop-reviews__date {
+  grid-column: 1 / -1;
+  font-size: var(--font-size-text-normal);
+}
+
+.shop-reviews .shop-reviews__text {
+  margin: 16px 0 0;
+}
+
+/* Formulaire pour Écrire un avis */
+.shop-reviews > form {
+  width: 100%;
+  grid-column: 1;
+  max-width: 480px;
+  box-sizing: border-box;
+  padding: 24px;
+  border: 1px solid var(--color-dark-mint-green);
+  border-radius: 14px;
+  background: var(--detail-surface);
+}
+
+/* Focus des champs du formulaire d'avis en mode clair. */
+.shop-reviews > form select:focus,
+.shop-reviews > form textarea:focus {
+  border-color: var(--color-dark-mint-green);
+  outline: 2px solid var(--color-dark-mint-green);
+  outline-offset: 2px;
+}
+ 
+/* Bordure du formulaire d'avis en mode sombre */
+body.dark .shop-reviews > form {
+  border-color: var(--color-glacier-blue);
+  background: var(--detail-surface);
+}
+
+/* Focus des champs du formulaire d'avis en mode sombre. */
+body.dark .shop-reviews > form select:focus,
+body.dark .shop-reviews > form textarea:focus {
+  border-color: var(--color-glacier-blue);
+  outline-color: var(--color-glacier-blue);
+}
+
+/* Pour les écrans étroits */
+@media (max-width: 600px) {
+  .shop-detail .shop-detail__header {
+    gap: 16px;
+    padding-bottom: 24px;
+  }
+
+  .shop-detail .shop-detail__title {
+    font-size: 44px;
+    line-height: 1.15;
+  }
+
+  .shop-detail .shop-detail__favorite-form,
+  .shop-detail .shop-detail__favorite-button {
+    width: 100%;
+  }
+
+  .shop-detail .shop-detail__address,
+  .shop-reviews .shop-reviews__item {
+    padding: 20px;
+  }
+
+  .shop-detail .shop-detail__section {
+    margin-block: 24px;
+  }
+}
+
+/* Pour les écrans larges */
+@media (min-width: 900px) {
+  .shop-detail .shop-detail__header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 24px;
+  }
+
+  .shop-detail .shop-detail__title {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .shop-detail .shop-detail__edit-link {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .shop-detail .shop-detail__header > favorite-toggle {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+  }
+}
+
+/* Grille des avis sur grand écran. */
+@media (min-width: 1024px) {
+  .shop-reviews {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+
+  .shop-reviews .shop-reviews__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .shop-reviews > .shop-reviews__summary,
+  .shop-reviews > .shop-reviews__create-link {
+    justify-self: start;
+  }
+
+  .shop-reviews > .shop-reviews__title,
+  .shop-reviews > .shop-reviews__summary,
+  .shop-reviews > .shop-reviews__list,
+  .shop-reviews > .shop-reviews__empty {
+    grid-column: 1 / -1;
+  }
+}  
+
+/* Grille des informations de la crèmerie sur grand écran. */
+@media (min-width: 1024px) {
+  .shop-detail {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .shop-detail .shop-detail__section {
+    grid-column: 1 / -1;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .shop-detail .shop-detail__header {
+    grid-column: 1 / -1;
+  }
+
+  .shop-detail .shop-detail__address {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .shop-detail .shop-detail__section--description {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .shop-detail .shop-detail__section--categories {
+    grid-column: 3;
+    grid-row: 2;
+  }
+
+  .shop-detail .shop-detail__section:has(> .shop-detail__gallery) {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .shop-detail .shop-detail__gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+}
+
+/* Couleurs des détails de la crèmerie et des avis en mode sombre. */
+body.dark .shop-detail,
+body.dark .shop-reviews {
+  --detail-border: var(--color-glacier-blue);
+  --detail-surface: color-mix(in srgb, var(--color-chocolate-background) 95%, white);
+}
+
+/* Bordure supérieure des avis en mode sombre. */
+body.dark .shop-reviews {
+    border-top-color: var(--color-glacier-blue);
+}
+
+body.dark .shop-detail__address,
+body.dark .shop-detail__section--description,
+body.dark .shop-detail__section--categories {
+  background: var(--detail-surface);
+  border-color: var(--color-glacier-blue);
+}
+
+body.dark main .shop-detail .shop-detail__address .shop-detail__section-title,
+body.dark main .shop-detail .shop-detail__section--description .shop-detail__section-title,
+body.dark main .shop-detail .shop-detail__section--categories .shop-detail__section-title {
+  color: var(--color-sunny-honey);
+}
+
+body.dark .shop-detail__figure {
+  background: var(--detail-surface);
+  border-color: var(--color-glacier-blue);
+}
+
+body.dark .shop-reviews .shop-reviews__item {
+  border-color: var(--color-glacier-blue);
+}
+
+body.dark .shop-detail__category {
+  background: var(--color-abyssal-blue);
+  color: var(--color-dark-cream);
+}
+
+/* Bouton des favoris en mode sombre*/
+body.dark .shop-detail__favorite-button {
+  border-color: var(--color-glacier-blue);
+  background: var(--color-glacier-blue);
+  color: var(--color-chocolate-background);
+}
+
+body.dark .shop-detail__favorite-button:hover {
+  border-color: var(--color-abyssal-blue);
+  background: var(--color-abyssal-blue);
+  color: var(--color-sweet-cream);
+}
+
+/* Liens en mode sombre. */
+body.dark .shop-detail .shop-detail__edit-link,
+body.dark .shop-reviews .shop-reviews__create-link {
+  color: var(--color-glacier-blue);
+}
+
+body.dark .shop-detail .shop-detail__edit-link:hover,
+body.dark .shop-reviews .shop-reviews__create-link:hover {
+  color: var(--color-sweet-cream);
+}
+
+body.dark .shop-detail__favorite-form[action$="/delete"] .shop-detail__favorite-button {
+  border-color: var(--color-dark-cherry);
+  background: var(--color-dark-cherry);
+  color: var(--color-sweet-cream);
+}
+
+body.dark .shop-detail__favorite-form[action$="/delete"] .shop-detail__favorite-button:hover {
+  border-color: var(--color-strawberry-red);
+  background: var(--color-strawberry-red);
+}
+
+/* Note moyenne en mode sombre. */
+body.dark .shop-reviews__summary {
+  border-left-color: var(--color-sunny-honey);
+  color: var(--color-dark-cream);
+}
+
+/* Notes des avis en mode sombre. */
+body.dark .shop-reviews__rating {
+  background: var(--color-sunny-honey);
+  color: var(--color-chocolate-background);
+}
+
+/* Fond des champs du formulaire d'avis en mode sombre. */
+body.dark .shop-reviews > form select,
+body.dark .shop-reviews > form textarea {
+  background-color: color-mix(in srgb, var(--color-chocolate-background) 95%, white);
+}
+
+body.dark .shop-reviews > form button[type="submit"] {
+  background: var(--color-glacier-blue);
+  border-color: var(--color-glacier-blue);
+  color: var(--color-chocolate-background);
+}
+
+body.dark .shop-reviews > form button[type="submit"]:hover {
+  background: var(--color-abyssal-blue);
+  border-color: var(--color-abyssal-blue);
+  color: var(--color-sweet-cream);
+}

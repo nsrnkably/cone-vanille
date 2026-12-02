@@ -1,0 +1,31 @@
+/* Variables communes du site */
+
+:root {
+  /* Couleurs de la version claire */
+  --color-mint-green: #235c50; /* Boutons, icônes et accents */
+  --color-vanilla-yellow: #f4c95d; /* Fonds et boutons */
+  --color-glacier-blue: #4a90a4; /* Bordures, badges et ciel */
+  --color-strawberry-red: #d83a4e; /* Alertes, promotions et fruits */
+  --color-sweet-cream: #fff8e8; /* Fond général de page */
+  --color-chocolate-brown: #3d2926; /* Textes profonds et ombres */
+  --color-white: #fff; /* Fonds de champs et surfaces claires */
+  
+
+  /* Couleurs de la version sombre */
+  --color-dark-mint-green: #1b423a; /* Fonds sombres de boutons */
+  --color-sunny-honey: #d19e2b; /* Accents de texte dorés */
+  --color-abyssal-blue: #1d3e4d; /* Fonds secondaires */
+  --color-dark-cherry: #8b243b; /* Surfaces actives */
+  --color-chocolate-background: #281a18; /* Fond de conteneurs */
+  --color-dark-cream: #e3d6c1; /* Texte clair de lecture */
+  --color-chocolate-dark: #1f1412; /* Nav et footer */
+
+  /* Grille desktop : 12 colonnes et contenu de 1200 px */
+  --layout-desktop-width: 1440px;
+  --layout-desktop-columns: 12;
+  --layout-desktop-margin: 120px;
+  --layout-desktop-gutter: 24px;
+  --layout-desktop-content-width: calc(
+    var(--layout-desktop-width) - (2 * var(--layout-desktop-margin))
+  );
+}

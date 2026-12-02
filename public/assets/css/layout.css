@@ -1,0 +1,54 @@
+/* Pied de page toujours en bas de la fenêtre */
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+/* Styles desktop à partir de 1024 px */
+
+@media (min-width: 1024px) {
+  /* Mise en page commune */
+
+  body {
+    margin: 0;
+  }
+
+  .layout-container {
+    width: min(
+      calc(100% - (2 * var(--layout-desktop-gutter))),
+      var(--layout-desktop-content-width)
+    );
+    margin-inline: auto;
+  }
+
+  /* Grille de 12 colonnes */
+  .layout-grid {
+    display: grid;
+    grid-template-columns: repeat(
+      var(--layout-desktop-columns),
+      minmax(0, 1fr)
+    );
+    column-gap: var(--layout-desktop-gutter);
+  }
+}
+
+/* Styles mobiles jusqu'à 1023 px */
+
+@media (max-width: 1023px) {
+  body {
+    margin: 0;
+  }
+
+  .layout-container {
+    box-sizing: border-box;
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+}
