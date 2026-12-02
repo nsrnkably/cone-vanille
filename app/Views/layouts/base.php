@@ -37,5 +37,10 @@
                 </div>
             </footer>
         <?php endif; ?>
+        
+        <!-- Scripts propres à chaque page -->
+        <?php foreach ($scripts ?? [] as $script): ?>
+            <script type="module" src="<?= e($script) ?>"></script>
+        <?php endforeach; ?>
     </body>
 </html>
