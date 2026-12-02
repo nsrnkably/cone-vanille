@@ -196,6 +196,11 @@
 	opacity: 0.7;
 }
 
+/* Message de confirmation du mot de passe valide. */
+.auth-form__feedback.is-valid {
+    color: var(--color-dark-mint-green);
+}
+
 /* Mode sombre */
 
 body.dark .auth-page {
