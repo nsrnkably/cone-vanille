@@ -16,11 +16,17 @@
     </h1>
 
     <ul class="site-nav__menu" id="site-nav-menu">
-        <?php if (isset($_SESSION['user_id'])): ?>
+        <?php if (Auth::check()): ?>
 
-            <li><a href="/shops/favorites">Mes favoris</a></li>
-            <li><a href="/shops/create">Ajouter une crèmerie</a></li>
-            <li><a href="/shops/owned">Mes crèmeries</a></li>
+            <?php if (Auth::getRole() === 'client'): ?>
+                <li><a href="/shops/favorites">Mes favoris</a></li>
+            <?php endif; ?>
+
+            <?php if (Auth::getRole() === 'owner'): ?>
+                <li><a href="/shops/create">Ajouter une crèmerie</a></li>
+                <li><a href="/shops/owned">Mes crèmeries</a></li>
+            <?php endif; ?>
+
             <li><a href="/account">Compte</a></li>
 
             <li>

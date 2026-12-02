@@ -17,11 +17,23 @@ class Auth
         session_unset();
         session_destroy();
     }
+
+    // Vérifie si l'utilisateur est connecté sans redirection.
+    static public function check(): bool
+    {
+        return isset($_SESSION['user_id']);
+    }
+
+    // Récupère le rôle de l'utilisateur connecté.
+    static public function getRole(): ?string
+    {
+        return $_SESSION['role'] ?? null;
+    }
     
-    // Vérifie si l'utilisateur est connecté.
+    // Exige une connexion pour accéder à une page privée.
     static public function session(): bool
     {
-        if (isset($_SESSION['user_id'])) {
+        if (self::check()) {
             return true;
         } else {
             header('Location: /login');
@@ -29,12 +41,12 @@ class Auth
         }
     }
     
-    // Vérifie si l'utilisateur a le rôle spécifié.
+    // Exige un rôle spécifique pour accéder à une page.
     static public function role(string $role): bool
     {
         self::session();
 
-        if (isset($_SESSION['role']) && $_SESSION['role'] == $role) {
+        if (self::getRole() === $role) {
             return true;
         } else {
             http_response_code(403);
