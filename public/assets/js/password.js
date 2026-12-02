@@ -56,6 +56,9 @@ function updateCriteria(criteriaList, checks) {
  */
 async function updatePasswordFeedback(passwordInput, criteriaList, feedback) {
     const password = passwordInput.value;
+    
+    // visible dès la première lettre, caché si le champ est vide
+    criteriaList.hidden = password === "";
 
     if (password === "") {
         updateCriteria(criteriaList, null);
@@ -99,6 +102,9 @@ function main() {
     if (!registerPassword || !criteriaList) {
         return;
     }
+
+    // caché au chargement, seulement si le JavaScript fonctionne
+    criteriaList.hidden = true; 
 
     const feedback = document.createElement("p");
     feedback.className = "auth-form__feedback";
