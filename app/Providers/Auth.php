@@ -29,7 +29,7 @@ class Auth
     {
         return $_SESSION['role'] ?? null;
     }
-    
+
     // Exige une connexion pour accéder à une page privée.
     static public function session(): bool
     {
@@ -40,13 +40,13 @@ class Auth
             exit;
         }
     }
-    
-    // Exige un rôle spécifique pour accéder à une page.
-    static public function role(string $role): bool
+
+    // Exige l'un des rôles autorisés pour accéder à une page.
+    static public function requireRole(array $roles): bool
     {
         self::session();
 
-        if (self::getRole() === $role) {
+        if (in_array(self::getRole(), $roles, true)) {
             return true;
         } else {
             http_response_code(403);
