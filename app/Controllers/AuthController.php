@@ -53,6 +53,7 @@ class AuthController extends Controller
 
     public function logout(): void
     {
+        Auth::session();
         Auth::logout();
 
         $this->redirect('/login');
