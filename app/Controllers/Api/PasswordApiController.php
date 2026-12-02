@@ -1,9 +1,20 @@
 <?php
-class PasswordApiController
+class PasswordApiController extends Controller
 {
+    // POST /api/account/password/validate
     public function validate(): void
     {
-        header('Content-Type: application/json');
-        echo json_encode(['message' => 'Validation du mot de passe (à compléter)']);
+        // Le JavaScript envoie du JSON : {"password": "..."}
+        $input = json_decode(file_get_contents('php://input'), true);
+        $password = is_array($input) ? ($input['password'] ?? null) : ($_POST['password'] ?? null);
+
+        if (!is_string($password)) {
+            $this->json(['error' => 'Le champ « password » est requis.'], 400);
+        }
+
+        $this->json([
+            'valid'  => Validator::passwordIsValid($password),
+            'checks' => Validator::passwordChecks($password),
+        ]);
     }
 }
