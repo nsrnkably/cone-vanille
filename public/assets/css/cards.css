@@ -1,0 +1,257 @@
+/* Liste et cartes de crèmeries */
+
+@media (max-width: 1023px) {
+  .shops-page > p {
+    margin: 0 0 16px;
+    font-weight: 700;
+  }
+
+  .shops-page ol {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .shops-page ol > li {
+    min-width: 0;
+  }
+
+  .shops-page ol > li > article {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    height: 100%;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    border: 1px solid var(--color-glacier-blue);
+    border-radius: 12px;
+    background-color: var(--color-white);
+    box-shadow: 0 4px 16px rgb(61 41 38 / 12%);
+    font-family: var(--font-family-text);
+    font-size: var(--font-size-text-normal);
+    line-height: var(--line-height-text-normal);
+  }
+
+  .shops-page ol article > figure {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    margin: 0;
+    overflow: hidden;
+    background-color: var(--color-sweet-cream);
+  }
+
+  .shops-page ol article > figure > a {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .shops-page ol article > figure img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .shops-page ol article > figure figcaption {
+    display: none;
+  }
+
+  .shops-page ol article > h2 {
+    margin: 16px 16px 8px;
+    font-family: var(--font-family-title);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 32px;
+  }
+
+  .shops-page ol article > h2 a {
+    color: var(--color-mint-green);
+    text-decoration: none;
+  }
+
+  .shops-page ol article > h2 a:hover {
+    color: var(--color-dark-mint-green);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .shops-page ol article > address {
+    margin: 0 16px 12px;
+    color: var(--color-chocolate-brown);
+    font-style: normal;
+  }
+
+  .shops-page ol article > p {
+    margin: 0 16px 16px;
+  }
+
+  .shops-page ol article > ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: auto 16px 16px;
+    padding: 0;
+    font-size: var(--font-size-text-small);
+    font-weight: 700;
+    line-height: var(--line-height-text-small);
+    list-style: none;
+  }
+
+  .shops-page ol article > ul > li {
+    padding: 4px 10px;
+    border: 1px solid var(--color-glacier-blue);
+    border-radius: 999px;
+    color: var(--color-abyssal-blue);
+    background-color: var(--color-sweet-cream);
+  }
+
+  .shops-page ol article a:focus-visible {
+    outline: 3px solid var(--color-dark-mint-green);
+    outline-offset: 2px;
+  }
+
+  .shops-page ol article > figure > a:focus-visible {
+    outline: 0;
+    box-shadow:
+      inset 0 0 0 3px var(--color-vanilla-yellow),
+      inset 0 0 0 6px var(--color-chocolate-brown);
+  }
+}
+
+/* Deux cartes par rangée sur tablette */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .shops-page ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .shops-page > p,
+  main.layout-container > h1 + p {
+    margin: 0 0 16px;
+    font-weight: 700;
+  }
+
+  :is(.shops-page ol, main.layout-container > ol) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  :is(.shops-page ol, main.layout-container > ol) > li {
+    min-width: 0;
+    background-color: var(--color-white);
+  }
+
+  :is(.shops-page ol, main.layout-container > ol) > li > article {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--color-glacier-blue);
+    border-radius: 12px;
+    background-color: var(--color-white);
+    box-shadow: 0 4px 16px rgb(61 41 38 / 12%);
+    font-family: var(--font-family-text);
+    font-size: var(--font-size-text-normal);
+    line-height: var(--line-height-text-normal);
+  }
+
+  :is(.shops-page ol, main.layout-container > ol) article > figure {
+    position: relative;
+    aspect-ratio: 8 / 5;
+    margin: 0;
+    overflow: hidden;
+    background-color: var(--color-sweet-cream);
+  }
+
+  :is(.shops-page ol, main.layout-container > ol) article > figure > a {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  :is(.shops-page ol, main.layout-container > ol) article > figure img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  :is(.shops-page ol, main.layout-container > ol) article > figure figcaption {
+    display: none;
+  }
+
+  :is(.shops-page ol, main.layout-container > ol) article > h2 {
+    margin: 20px 20px 8px;
+    font-family: var(--font-family-title);
+    font-size: var(--font-size-h4);
+    font-weight: 400;
+    line-height: var(--line-height-h4);
+  }
+
+  :is(.shops-page ol, main.layout-container > ol) article > h2 a {
+    color: var(--color-mint-green);
+    text-decoration: none;
+  }
+
+  :is(.shops-page ol, main.layout-container > ol) article > h2 a:hover {
+    color: var(--color-dark-mint-green);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  :is(.shops-page ol, main.layout-container > ol) article > address {
+    margin: 0 20px 12px;
+    color: var(--color-chocolate-brown);
+    font-style: normal;
+  }
+
+  :is(.shops-page ol, main.layout-container > ol) article > p {
+    margin: 0 20px 16px;
+  }
+
+  :is(.shops-page ol, main.layout-container > ol) article > ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: auto 20px 20px;
+    padding: 0;
+    font-size: var(--font-size-text-small);
+    font-weight: 700;
+    line-height: var(--line-height-text-small);
+    list-style: none;
+  }
+
+  :is(.shops-page ol, main.layout-container > ol) article > ul > li {
+    padding: 4px 10px;
+    border: 1px solid var(--color-glacier-blue);
+    border-radius: 999px;
+    color: var(--color-abyssal-blue);
+    background-color: var(--color-sweet-cream);
+  }
+
+  :is(.shops-page ol, main.layout-container > ol) article a:focus-visible {
+    outline: 3px solid var(--color-dark-mint-green);
+    outline-offset: 2px;
+  }
+
+   :is(.shops-page ol, main.layout-container > ol)
+    > ol
+    article
+    > figure
+    > a:focus-visible {
+    outline: 0;
+    box-shadow:
+      inset 0 0 0 3px var(--color-vanilla-yellow),
+      inset 0 0 0 6px var(--color-chocolate-brown);
+  }
+}

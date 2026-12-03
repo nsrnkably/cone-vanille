@@ -1,0 +1,92 @@
+/* Couleurs générales de la page selon le thème. */
+body {
+  color-scheme: light;
+  color: var(--color-chocolate-brown);
+  background-color: var(--color-sweet-cream);
+}
+
+body.dark {
+  color-scheme: dark;
+}
+
+body.dark .shops-search__reset {
+  border-color: var(--color-glacier-blue);
+  color: var(--color-glacier-blue);
+  background-color: var(--color-chocolate-background);
+}
+
+body.dark main .shops-search__reset:hover {
+  color: var(--color-chocolate-background);
+  background-color: var(--color-glacier-blue);
+}
+
+body.dark main .shops-search__reset:focus-visible {
+  outline: none;
+  box-shadow: none;
+  border-color: var(--color-glacier-blue);
+}
+
+body.dark main {
+  /* Variables limitées au contenu pour préserver la navigation et le footer. */
+  --color-chocolate-brown: var(--color-dark-cream);
+  --color-white: var(--color-chocolate-background);
+  --color-mint-green: var(--color-dark-mint-green);
+}
+
+body.dark .shops-search__submit,
+body.dark .shops-search > button[type="submit"]:not(.shops-search__submit) {
+  color: var(--color-chocolate-background);
+  background-color: var(--color-glacier-blue);
+}
+body.dark .shops-search__submit:hover,
+body.dark .shops-search > button[type="submit"]:not(.shops-search__submit):hover {
+  color: var(--color-dark-cream);
+  background-color: var(--color-abyssal-blue);
+}
+
+body.dark main a {
+  color: var(--color-sunny-honey);
+}
+
+body.dark main a:hover {
+  color: var(--color-dark-cream);
+}
+
+body.dark main :is(input, select, textarea) {
+  color: var(--color-dark-cream);
+  background-color: var(--color-chocolate-background);
+  border-color: var(--color-glacier-blue);
+}
+
+body.dark main :is(input, textarea)::placeholder {
+  color: var(--color-dark-cream);
+  opacity: 0.75;
+}
+
+body.dark :is(.shops-page ol, main.layout-container > ol) article > figure,
+body.dark :is(.shops-page ol, main.layout-container > ol) article > ul > li {
+  color: var(--color-dark-cream);
+  background-color: var(--color-abyssal-blue);
+}
+
+body.dark :is(.shops-page ol, main.layout-container > ol) article > h2 a {
+  color: var(--color-sunny-honey);
+}
+
+body.dark :is(.shops-page ol, main.layout-container > ol) article > h2 a:hover {
+  color: var(--color-dark-cream);
+}
+
+body.dark main :is(a, input, select, textarea, button):focus-visible {
+  outline: 3px solid var(--color-glacier-blue);
+  outline-offset: 2px;
+}
+
+body.dark main select:focus {
+  outline: 3px solid var(--color-glacier-blue);
+  outline-offset: 2px;
+}
+
+body.dark :is(.shops-page ol, main.layout-container > ol) article > figure > a:focus-visible {
+  outline-offset: -3px;
+}

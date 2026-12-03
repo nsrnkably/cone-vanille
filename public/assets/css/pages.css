@@ -1,0 +1,637 @@
+/* Présentation commune des pages, avec les polices et couleurs du site. */
+body {
+  font-family: var(--font-family-text);
+  font-size: var(--font-size-text-medium);
+  line-height: var(--line-height-text-medium);
+}
+
+.site-nav__brand a {
+  color: inherit;
+  text-decoration: none;
+}
+
+main.layout-container {
+  padding-block: var(--spacing-before-h1) 80px;
+  overflow-wrap: anywhere;
+}
+
+/* Supprime l'espacement vertical du conteneur pour la page des crèmeries. */
+main.layout-container:has(> .shops-page) {
+  padding-block: 0;
+}
+
+main.layout-container > .shops-page.layout-container {
+  width: 100%;
+  padding-inline: 0;
+}
+
+main :where(h1, h2, h3, h4) {
+  font-family: var(--font-family-title);
+  font-weight: 400;
+}
+
+main > article > header > h2,
+main .shops-page__title {
+  margin: 0 0 var(--spacing-after-h2);
+  font-size: var(--font-size-h2);
+  line-height: var(--line-height-h2);
+}
+
+main h2 {
+  margin: var(--spacing-before-h2) 0 var(--spacing-after-h2);
+  font-size: var(--font-size-h2);
+  line-height: var(--line-height-h2);
+}
+
+main h3 {
+  font-size: var(--font-size-h3);
+  line-height: var(--line-height-h3);
+}
+
+main :where(a) {
+  color: var(--color-mint-green);
+  text-underline-offset: 4px;
+}
+
+main :where(a:hover) {
+  color: var(--color-dark-mint-green);
+}
+
+main :where(input, select, textarea, button) {
+  font: inherit;
+}
+
+/* Formulaires de création, modification, connexion et avis. */
+main :where(form:not(.shops-search)) {
+  display: grid;
+  gap: 24px;
+  margin-block: 0 32px;
+}
+
+main :where(form:not(.shops-search) div:not([hidden])) {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+main :where(form:not(.shops-search) label, form:not(.shops-search) legend) {
+  font-size: var(--font-size-text-normal);
+  font-weight: 700;
+  line-height: var(--line-height-text-normal);
+}
+
+main :where(form:not(.shops-search) label span) {
+  display: block;
+  font-weight: 400;
+}
+
+main :where(form:not(.shops-search) input:not([type="checkbox"]):not([type="hidden"]),
+  form:not(.shops-search) select, form:not(.shops-search) textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 11px 16px;
+  border: 1px solid var(--color-dark-mint-green);
+  border-radius: 8px;
+  color: var(--color-chocolate-brown);
+  background-color: var(--color-white);
+}
+
+main :where(textarea) {
+  resize: vertical;
+}
+
+main :where(form:not(.shops-search) fieldset) {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+  margin: 0;
+  padding: 24px;
+  border: 1px solid var(--color-glacier-blue);
+  border-radius: 8px;
+  background-color: var(--color-white);
+}
+
+main :where(form:not(.shops-search) legend) {
+  padding-inline: 8px;
+}
+
+main form:not(.shops-search) h2 {
+  margin: 0 0 8px;
+  font-size: var(--font-size-h3);
+  line-height: var(--line-height-h3);
+}
+
+main :where(form:not(.shops-search) fieldset:has(input[type="checkbox"])) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+
+main :where(form:not(.shops-search) div:has(> input[type="checkbox"])) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+main :where(form:not(.shops-search) input[type="checkbox"]) {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--color-mint-green);
+}
+
+main :where(form:not(.shops-search) input[type="checkbox"] + label) {
+  cursor: pointer;
+  font-weight: 400;
+}
+
+main :where(form:not(.shops-search) button) {
+  justify-self: start;
+  box-sizing: border-box;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: var(--font-size-text-normal);
+  font-weight: 700;
+  color: var(--color-sweet-cream);
+  background-color: var(--color-mint-green);
+  cursor: pointer;
+}
+
+main :where(form:not(.shops-search) button:hover) {
+  background-color: var(--color-dark-mint-green);
+}
+
+main :where(form:not(.shops-search) button[type="button"]) {
+  border-color: var(--color-mint-green);
+  color: var(--color-mint-green);
+  background-color: transparent;
+}
+
+main :where(form:not(.shops-search) button[type="button"]:hover) {
+  color: var(--color-sweet-cream);
+  background-color: var(--color-mint-green);
+}
+
+main :where(form[action$="/delete"] button) {
+  background-color: var(--color-strawberry-red);
+}
+
+main :where(form[action$="/delete"] button:hover) {
+  background-color: var(--color-dark-cherry);
+}
+
+main :where(a, input, select, textarea, button):focus-visible {
+  outline: 3px solid var(--color-mint-green);
+  outline-offset: 2px;
+}
+
+main :where(form:not(.shops-search) div > p, form:not(.shops-search) > ul) {
+  margin: 0;
+  color: var(--color-strawberry-red);
+}
+
+/* Fiche d'une crèmerie et détails du compte. */
+main > article > section {
+  margin-block: 32px;
+}
+
+main > article > section > ul:has(figure) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 24px;
+  padding: 0;
+  list-style: none;
+}
+
+main > article figure {
+  margin: 0;
+}
+
+main > article figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+main > article figcaption {
+  margin-top: 8px;
+  font-size: var(--font-size-text-normal);
+}
+
+main > dl {
+  display: grid;
+  gap: 8px;
+  padding: 24px;
+  border: 1px solid var(--color-glacier-blue);
+  border-radius: 12px;
+  background-color: var(--color-white);
+}
+
+main > dl dt {
+  font-weight: 700;
+}
+
+main > dl dd {
+  margin: 0 0 16px;
+}
+
+main > a {
+  display: inline-block;
+  margin: 0 24px 16px 0;
+}
+
+body.dark main :where(form:not(.shops-search) button[type="button"]) {
+  border-color: var(--color-sunny-honey);
+  color: var(--color-sunny-honey);
+}
+
+body.dark main :where(form:not(.shops-search) button[type="button"]:hover) {
+  color: var(--color-chocolate-background);
+  background-color: var(--color-sunny-honey);
+}
+
+body.dark main :where(form:not(.shops-search) button[type="submit"]:hover) {
+  background-color: var(--color-abyssal-blue);
+}
+
+body.dark main :where(form:not(.shops-search) div > p, form:not(.shops-search) > ul) {
+  color: var(--color-dark-cream);
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .site-nav__menu {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .site-nav__menu li:has(.site-nav__logout) {
+    margin-inline-start: 0;
+  }
+}
+
+@media (max-width: 1023px) {
+  main.layout-container:not(:has(> .shops-page)) {
+    padding-block: 24px 48px;
+  }
+
+  main > h2,
+  main > article > header > h2,
+  main .shops-page__title {
+    margin-bottom: 24px;
+    font-size: 40px;
+    line-height: 48px;
+  }
+
+  main h2 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  main form:not(.shops-search) h2 {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  main :where(form:not(.shops-search) fieldset) {
+    padding: 16px;
+  }
+
+  main :where(form:not(.shops-search) fieldset:has(input[type="checkbox"])) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 479px) {
+  main :where(form:not(.shops-search) fieldset:has(input[type="checkbox"])) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  main :where(form:not(.shops-search) button) {
+    justify-self: stretch;
+    width: 100%;
+  }
+}
+
+/* Formulaire "Ajouter une crèmerie" */
+.shop-page {
+  box-sizing: border-box;
+  width: min(calc(100% - 32px), 568px);
+  margin-inline: auto;
+  padding-block: 22px 32px;
+}
+
+.shop-page__title {
+  margin: 0 0 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-dark-mint-green);
+  font-size: var(--font-size-h3);
+  line-height: var(--line-height-h3);
+}
+/* Bordure du titre en mode sombre */
+body.dark .shop-page__title {
+  border-bottom-color: var(--color-glacier-blue);
+}
+
+.shop-page__title--edit {
+  margin-bottom: 24px;
+}
+
+.shop-page__delete {
+  margin-block-start: 32px;
+  padding: 20px;
+  border: 1px solid var(--color-strawberry-red);
+  border-radius: 8px;
+  background-color: var(--color-white);
+  color: var(--color-chocolate-brown);
+}
+
+.shop-page__delete h2 {
+  margin: 0 0 8px;
+  font-size: var(--font-size-h4);
+  line-height: var(--line-height-h4);
+}
+
+.shop-page__delete p {
+  margin: 0 0 16px;
+}
+
+.shop-page__delete form {
+  gap: 0;
+  margin: 0;
+}
+
+.shop-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 24px;
+  border: 1px solid var(--color-dark-mint-green);
+  border-radius: 8px;
+  background-color: var(--color-white);
+}
+
+/* Focus des champs en mode clair. */
+.shop-form--edit .shop-form__control:focus {
+  border-color: var(--color-dark-mint-green);
+  outline: 2px solid var(--color-dark-mint-green);
+  outline-offset: 2px;
+}
+
+.shop-page__title--edit,
+.shop-form--edit,
+.shop-page__delete {
+  box-sizing: border-box;
+  width: min(calc(100% - 32px), 568px);
+  margin-inline: auto;
+}
+
+/* Organisation des champs et des erreurs. */
+.shop-form__field:not([hidden]) {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Alignment of province and city fields */
+.shop-form__field:has(> #province),
+.shop-form__field:has(> #city) {
+  align-content: start;
+}
+
+.shop-form__control#province,
+.shop-form__control#city {
+  height: 48px;
+}
+
+.shop-form__field--full,
+.shop-form__group,
+.shop-form__errors,
+.shop-form__error {
+  grid-column: 1 / -1;
+}
+
+.shop-form__label,
+.shop-form__legend {
+  font-size: var(--font-size-text-normal);
+  font-weight: 700;
+  line-height: var(--line-height-text-normal);
+}
+
+.shop-form__control {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-dark-mint-green);
+  border-radius: 8px;
+  color: var(--color-chocolate-brown);
+  background-color: var(--color-white);
+}
+
+.shop-form__control--textarea {
+  min-height: 96px;
+}
+
+/* Prévisualisation des images */
+.shop-form .shop-form__image-preview {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+
+.shop-form .shop-form__image-preview-image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+}
+
+.shop-form .shop-form__image-preview-image[hidden] {
+    display: none;
+}
+
+/* Présentation des groupes d'images et de catégories. */
+.shop-form__group {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+}
+
+.shop-form__legend {
+  padding-inline: 0;
+}
+
+.shop-form .shop-form__group-title {
+  margin: 0 0 4px;
+  font-size: var(--font-size-h4);
+  line-height: var(--line-height-h4);
+}
+
+/* Affichage des catégories sur deux colonnes. */
+.shop-form__group--categories {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+}
+
+.shop-form__option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 30px;
+}
+
+.shop-form__checkbox {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--color-mint-green);
+}
+
+.shop-form__option-label {
+  cursor: pointer;
+  font-weight: 400;
+}
+
+.shop-form__errors,
+.shop-form__error {
+  margin: 0;
+  color: var(--color-strawberry-red);
+}
+
+/* Style commun des boutons du formulaire. */
+.shop-form__button {
+  justify-self: start;
+  box-sizing: border-box;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 9px 20px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.shop-form__button--primary {
+  grid-column: 1 / -1;
+  width: 100%;
+  color: var(--color-sweet-cream);
+  background-color: var(--color-mint-green);
+}
+
+.shop-form__button--primary:hover {
+  background-color: var(--color-dark-mint-green);
+}
+
+/* Adaptation du formulaire aux petits écrans. */
+@media (max-width: 600px) {
+  .shop-form {
+    grid-template-columns: 1fr;
+  }
+
+  .shop-form__group--categories {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Couleurs du formulaire en mode sombre. */
+body.dark .shop-form__checkbox {
+  accent-color: var(--color-glacier-blue);
+}
+
+/*  Boutons principaux des formulaires en mode sombre. */
+body.dark .shop-form__button--primary {
+  border-color: var(--color-glacier-blue);
+  background-color: var(--color-glacier-blue);
+  color: var(--color-chocolate-background);
+}
+
+body.dark .shop-form__button--primary:hover {
+  border-color: var(--color-abyssal-blue);
+  color: var(--color-sweet-cream);
+  background-color: var(--color-abyssal-blue);
+}
+
+body.dark .shop-form {
+  border-color: var(--color-glacier-blue);
+  background-color: color-mix(in srgb, var(--color-chocolate-background) 95%, white);
+}
+
+body.dark .shop-form__control {
+  background-color: color-mix(in srgb, var(--color-chocolate-background) 95%, white);
+  border-color: var(--color-glacier-blue);
+  color: var(--color-dark-cream);
+}
+
+/* Focus des champs en mode sombre. */
+body.dark .shop-form--edit .shop-form__control:focus {
+  border-color: var(--color-glacier-blue);
+  outline-color: var(--color-glacier-blue);
+}
+
+body.dark .shop-page__delete {
+  background-color: color-mix(in srgb, var(--color-chocolate-background) 95%, white);
+  color: var(--color-dark-cream);
+}
+
+body.dark .shop-page__delete h2 {
+  color: var(--color-dark-cream);
+}
+
+/* Focus des champs pour Ajouter une crèmerie en mode sombre. */
+body.dark .shop-form:not(.shop-form--edit) .shop-form__control:focus {
+  border-color: var(--color-glacier-blue);
+  outline: 2px solid var(--color-glacier-blue);
+  outline-offset: 2px;
+}
+
+/* Mode sombre des boutons d'images */
+body.dark .shop-form__group--images > button[type="button"],
+body.dark .shop-form__group--images .shop-form__field > button[type="button"] {
+  border-color: var(--color-glacier-blue);
+  color: var(--color-glacier-blue);
+  background-color: transparent;
+}
+
+body.dark .shop-form__group--images > button[type="button"]:hover,
+body.dark .shop-form__group--images .shop-form__field > button[type="button"]:hover {
+  color: var(--color-chocolate-background);
+  background-color: var(--color-glacier-blue);
+}
+
+.shop-page__delete-button {
+  border-color: var(--color-strawberry-red);
+  color: var(--color-sweet-cream);
+  background-color: var(--color-strawberry-red);
+}
+
+.shop-page__delete-button:hover {
+  border-color: var(--color-dark-cherry);
+  background-color: var(--color-dark-cherry);
+}
+
+body.dark .shop-page__delete-button {
+  border-color: var(--color-dark-cherry);
+  background-color: var(--color-dark-cherry);
+}
+
+body.dark .shop-page__delete-button:hover {
+  border-color: var(--color-strawberry-red);
+  background-color: var(--color-strawberry-red);
+}
