@@ -4,14 +4,10 @@ class RegisterController extends Controller
     // GET /register
     public function form(): void
     {
-        $flash = $_SESSION['flash'] ?? null;
-        unset($_SESSION['flash']);
-
         $this->render('auth/register', [
             'title'  => 'Créer un compte',
             'errors' => [],
             'old'    => [],
-            'flash'  => $flash,
         ]);
     }
 
@@ -50,23 +46,25 @@ class RegisterController extends Controller
                 'title'  => 'Créer un compte',
                 'errors' => $errors,
                 'old'    => $data,        // on ne renvoie jamais le mot de passe
-                'flash'  => null,
             ]);
             return;
         }
 
         // 4. Création du compte + profil
-        User::createWithProfile([
+        $userId = User::createWithProfile([
             ...$data,
             'password_hash' => password_hash($password, PASSWORD_DEFAULT),
         ]);
 
-        // 5. Temporaire : 
-        //    on connectera l'utilisateur et on redirigera vers l'accueil.
-        $_SESSION['flash'] = [
-            'type'    => 'success',
-            'message' => 'Votre compte a été créé. Vous pouvez maintenant vous connecter.',
-        ];
-        $this->redirect('/register');
+        // 5. Connexion automatique et redirection vers l'accueil
+        $user = User::find($userId);
+
+        if ($user) {
+            Auth::login($user);
+            $this->redirect('/');
+        } else {
+            // Cas très rare : le compte est créé mais introuvable
+            $this->redirect('/login');
+        }
     }
 }

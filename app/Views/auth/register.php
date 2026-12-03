@@ -1,10 +1,11 @@
 <?php
 /** @var string $title */
-/** @var string $test */
+/** @var array $errors */
 /** @var array $old */
-/** @var array|null $flash */
 
-// Scripts propres à cette page : le gabarit base.php les ajoutera en bas de page
+// Masque l'en-tête et le pied de page, comme sur la connexion
+$hideChrome = true;
+
 $scripts = [
     '/assets/js/components/password-toggle.js',
     '/assets/js/password.js',
@@ -19,12 +20,6 @@ $scripts = [
 			</div>
 			<h1 class="auth-card__title">Créez votre compte</h1>
 			<p class="auth-card__subtitle">Rejoignez Cône pour découvrir et partager vos crèmeries préférées.</p>
-
-			<?php if (!empty($flash)): ?>
-				<div class="auth-form__success" role="status">
-					<p><?= e($flash['message']) ?></p>
-				</div>
-			<?php endif; ?>
 
 			<form method="post" action="/register" class="auth-form">
 				<?php if (!empty($errors['form'])): ?>

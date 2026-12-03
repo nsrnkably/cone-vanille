@@ -16,9 +16,4 @@ $router->post('/logout', [AuthController::class, 'logout']);
 // API
 $router->post('/api/account/password/validate', [PasswordApiController::class, 'validate']);
 
-// Route de test temporaire
-$router->get('/test/{id}', function (int $id) {
-    echo "Le routeur fonctionne. id = $id";
-});
-
 return $router;
