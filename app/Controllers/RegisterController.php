@@ -57,7 +57,14 @@ class RegisterController extends Controller
         ]);
 
         // 5. Connexion automatique et redirection vers l'accueil
-        Auth::login(User::find($userId));
-        $this->redirect('/');
+        $user = User::find($userId);
+
+        if ($user) {
+            Auth::login($user);
+            $this->redirect('/');
+        } else {
+            // Cas très rare : le compte est créé mais introuvable
+            $this->redirect('/login');
+        }
     }
 }
