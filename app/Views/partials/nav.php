@@ -22,7 +22,7 @@
                 <li><a href="/shops/favorites">Mes favoris</a></li>
             <?php endif; ?>
 
-            <?php if (Auth::getRole() === 'owner'): ?>
+            <?php if (in_array(Auth::getRole(), ['owner', 'admin'], true)): ?>
                 <li><a href="/shops/create">Ajouter une crèmerie</a></li>
                 <li><a href="/shops/owned">Mes crèmeries</a></li>
             <?php endif; ?>
