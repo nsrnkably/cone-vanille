@@ -56,13 +56,14 @@ function updateCriteria(criteriaList, checks) {
  */
 async function updatePasswordFeedback(passwordInput, criteriaList, feedback) {
     const password = passwordInput.value;
-    
+
     // visible dès la première lettre, caché si le champ est vide
     criteriaList.hidden = password === "";
 
     if (password === "") {
         updateCriteria(criteriaList, null);
         feedback.textContent = "";
+        feedback.classList.remove("is-valid");
         return;
     }
 
@@ -75,6 +76,7 @@ async function updatePasswordFeedback(passwordInput, criteriaList, feedback) {
         }
 
         updateCriteria(criteriaList, data.checks);
+        feedback.classList.toggle("is-valid", data.valid);
 
         const total = Object.keys(data.checks).length;
         const done = Object.values(data.checks).filter((check) => check.ok).length;
@@ -87,6 +89,7 @@ async function updatePasswordFeedback(passwordInput, criteriaList, feedback) {
         }
 
         console.error(error);
+        feedback.classList.remove("is-valid");
         feedback.textContent = "Impossible de vérifier le mot de passe. Veuillez réessayer.";
     }
 }
