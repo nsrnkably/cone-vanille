@@ -1,7 +1,7 @@
 # Cone-Vanille
 
 Application Web de l'Association des glaciers et des glacières du Canada.
-Projet Web 1 (582-32W-MA) — Nisrine et Suzan.
+Projet Web 1 (582-32W-MA) — Nisrine Kably et Lara Santana, Susan Barbara.
 
 ## Technologies
 PHP 8 orienté objet (architecture MVC, sans framework), MySQL avec PDO,
