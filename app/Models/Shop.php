@@ -1,0 +1,90 @@
+<?php
+class Shop extends Model
+{
+    /**
+     * Recherche les crèmeries selon les filtres (nom, province, ville, tri).
+     * Utilisée par l'accueil et par l'API /api/stores.
+     */
+    public static function search(array $filters = []): array
+    {
+        $sql = "SELECT s.id, s.name, s.description, s.address, s.postal_code, s.created_at,
+                       c.name AS city, p.name AS province,
+                       (SELECT si.image_url FROM shop_image si
+                        WHERE si.shop_id = s.id ORDER BY si.position LIMIT 1) AS image_url,
+                       (SELECT ROUND(AVG(r.rating), 1) FROM review r
+                        WHERE r.shop_id = s.id) AS average_rating,
+                       (SELECT GROUP_CONCAT(cat.name ORDER BY cat.name SEPARATOR ', ')
+                        FROM shop_has_category shc
+                        JOIN category cat ON cat.id = shc.category_id
+                        WHERE shc.shop_id = s.id) AS categories
+                FROM shop s
+                JOIN city c     ON c.id = s.city_id
+                JOIN province p ON p.id = c.province_id
+                WHERE 1 = 1";
+        $params = [];
+
+        if (!empty($filters['q'])) {
+            $sql .= " AND s.name LIKE :q";
+            $params['q'] = '%' . $filters['q'] . '%';
+        }
+        if (!empty($filters['province_id'])) {
+            $sql .= " AND c.province_id = :province_id";
+            $params['province_id'] = $filters['province_id'];
+        }
+        if (!empty($filters['city_id'])) {
+            $sql .= " AND s.city_id = :city_id";
+            $params['city_id'] = $filters['city_id'];
+        }
+        if (!empty($filters['categories'])) {
+            // Un paramètre par catégorie cochée : :cat0, :cat1, ...
+            $placeholders = [];
+            foreach (array_values($filters['categories']) as $i => $categoryId) {
+                $placeholders[] = ":cat$i";
+                $params["cat$i"] = $categoryId;
+            }
+            $sql .= " AND EXISTS (SELECT 1 FROM shop_has_category shc
+                                  WHERE shc.shop_id = s.id
+                                  AND shc.category_id IN (" . implode(', ', $placeholders) . "))";
+        }
+
+        // Tri : seulement des valeurs prévues, jamais du texte reçu tel quel
+        $orders = [
+            'name'   => 's.name ASC',
+            'rating' => 'average_rating IS NULL, average_rating DESC, s.name ASC',
+            'newest' => 's.created_at DESC',
+        ];
+        $sql .= ' ORDER BY ' . ($orders[$filters['sort'] ?? 'name'] ?? $orders['name']);
+
+        $stmt = self::db()->prepare($sql);
+        $stmt->execute($params);
+        return $stmt->fetchAll();
+    }
+
+    /** Retourne une crèmerie avec sa ville, sa province et ses images. */
+    public static function find(int $id): ?array
+    {
+        return null;
+    }
+
+    /** Crée une crèmerie et retourne son id. */
+    public static function create(array $data): int
+    {
+        return 0;
+    }
+
+    /** Modifie une crèmerie. */
+    public static function update(int $id, array $data): void
+    {
+    }
+
+    /** Supprime une crèmerie. */
+    public static function delete(int $id): void
+    {
+    }
+
+    /** Retourne les crèmeries d'un propriétaire. */
+    public static function byOwner(int $ownerId): array
+    {
+        return [];
+    }
+}
