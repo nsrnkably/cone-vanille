@@ -1,6 +1,10 @@
 <?php
-class CustomerProfile extends Model
+class CustomerProfile extends CRUD
 {
+    protected $table = 'customer_profile';
+    protected $primaryKey = 'id';
+    protected $fillable = ['user_id', 'city_id', 'phone', 'address', 'birth_date', 'postal_code'];
+
     public static function create(int $userId): void
     {
         $stmt = self::db()->prepare('INSERT INTO customer_profile (user_id) VALUES (:user_id)');
