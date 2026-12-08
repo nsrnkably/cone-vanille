@@ -1,7 +1,11 @@
 <?php
 
-class ShopImage extends Model
+class ShopImage extends CRUD
 {
+    protected $table = 'shop_image';
+    protected $primaryKey = 'id';
+    protected $fillable = ['shop_id', 'image_url', 'position'];
+
     public const MAX_IMAGES = 3;
 
     /**
