@@ -54,6 +54,11 @@ abstract class CRUD
     {
         $data = array_intersect_key($data, array_fill_keys($this->fillable, ''));
 
+        // Vérifie qu'il reste des données à insérer.
+        if (empty($data)) {
+            return false;
+        }
+
         $fieldName = implode(', ', array_map(fn($key) => "`$key`", array_keys($data)));
         $fieldBindValue = ':' . implode(', :', array_keys($data));
         $sql = "INSERT INTO `$this->table` ($fieldName) VALUES ($fieldBindValue)";
@@ -71,6 +76,11 @@ abstract class CRUD
     final public function update(array $data, $id): bool
     {
         $data = array_intersect_key($data, array_fill_keys($this->fillable, ''));
+
+        // Vérifie qu'il reste des données à modifier.
+        if (empty($data)) {
+            return false;
+        }
 
         $fieldName = implode(', ', array_map(fn($key) => "`$key` = :$key", array_keys($data)));
         $sql = "UPDATE `$this->table` SET $fieldName WHERE `$this->primaryKey` = :$this->primaryKey";
