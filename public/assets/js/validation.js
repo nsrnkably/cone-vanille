@@ -27,8 +27,9 @@ function getFields(form) {
  * @returns {string} Le message, ou une chaîne vide si le champ est valide.
  */
 function getErrorMessage(field, form) {
-	// Les mots de passe ne sont jamais « trimés », comme côté serveur.
-	const value = field.type === "password" ? field.value : field.value.trim();
+	// Les mots de passe ne sont jamais « trimés », comme côté serveur, même quand ils sont affichés (password-toggle change le type en "text").
+	const isPassword = field.type === "password" || field.closest("password-toggle") !== null;
+	const value = isPassword ? field.value : field.value.trim();
 
 	if (field.required && value === "") {
 		return MESSAGES.required;
