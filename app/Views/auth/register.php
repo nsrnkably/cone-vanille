@@ -9,6 +9,7 @@ $hideChrome = true;
 $scripts = [
     '/assets/js/components/password-toggle.js',
     '/assets/js/password.js',
+	'/assets/js/validation.js',
 ];
 ?>
 <div class="auth-page">
@@ -21,7 +22,7 @@ $scripts = [
 			<h1 class="auth-card__title">Créez votre compte</h1>
 			<p class="auth-card__subtitle">Rejoignez Cône pour découvrir et partager vos crèmeries préférées.</p>
 
-			<form method="post" action="/register" class="auth-form">
+			<form method="post" action="/register" class="auth-form" data-validate data-error-class="auth-form__error">
 				<?php if (!empty($errors['form'])): ?>
 					<div class="auth-form__alert" role="alert">
 						<p><?= e($errors['form']) ?></p>
@@ -117,6 +118,7 @@ $scripts = [
 							name="password_confirmation"
 							autocomplete="new-password"
 							required
+							data-match="password"
 							<?= isset($errors['password_confirmation']) ? 'aria-invalid="true" aria-describedby="password_confirmation-error"' : '' ?>
 						>
 					</password-toggle>
