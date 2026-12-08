@@ -1,6 +1,10 @@
 <?php
-class User extends Model
+class User extends CRUD
 {
+    protected $table = 'user';
+    protected $primaryKey = 'id';
+    protected $fillable = ['first_name', 'last_name', 'email', 'password_hash', 'role'];
+
     public static function findByEmail(string $email): ?array
     {
         $stmt = self::db()->prepare('SELECT * FROM `user` WHERE email = :email LIMIT 1');
