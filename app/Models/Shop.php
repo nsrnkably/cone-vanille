@@ -1,6 +1,10 @@
 <?php
-class Shop extends Model
+class Shop extends CRUD
 {
+    protected $table = 'shop';
+    protected $primaryKey = 'id';
+    protected $fillable = ['owner_id', 'city_id', 'name', 'description', 'address', 'postal_code', 'latitude', 'longitude'];
+
     /**
      * Recherche les crèmeries selon les filtres (nom, province, ville, tri).
      * Utilisée par l'accueil et par l'API /api/stores.
@@ -114,12 +118,12 @@ class Shop extends Model
     }
 
     /** Modifie une crèmerie. */
-    public static function update(int $id, array $data): void
+    public static function updateShop(int $id, array $data): void
     {
     }
 
     /** Supprime une crèmerie. */
-    public static function delete(int $id): void
+    public static function deleteShop(int $id): void
     {
     }
 
