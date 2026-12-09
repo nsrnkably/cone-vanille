@@ -200,7 +200,19 @@ class Shop extends CRUD
     {
         $shop = new Shop();
 
-        if (!$shop->delete($id)) {
+        try {
+            $deleted = $shop->delete($id);
+        } catch (PDOException $e) {
+            if ((int) $e->errorInfo[1] === 1451) {
+                throw new RuntimeException(
+                    'Impossible de supprimer une crèmerie associée à des produits.'
+                );
+            }
+
+            throw $e;
+        }
+
+        if (!$deleted) {
             throw new RuntimeException(
                 'Impossible de supprimer la crèmerie.'
             );
@@ -221,7 +233,7 @@ class Shop extends CRUD
             VALUES (:shop_id, :category_id)'
         );
 
-        foreach ($data['category_ids'] as $categoryId) {
+        foreach ($data['category_ids'] ?? [] as $categoryId) {
             $stmt->execute([
                 'shop_id'     => $shopId,
                 'category_id' => $categoryId,
