@@ -38,6 +38,161 @@ class ShopController extends Controller
         ]);
     }
 
+    // Enregistre une nouvelle crèmerie.
+    public function store(): void
+    {
+        Auth::requireRole(['owner', 'admin']);
+
+        // Vérifie que les champs simples contiennent des chaînes de caractères.
+        $fields = ['name', 'description', 'address', 'postal_code', 'province_id', 'city_id'];
+
+        foreach ($fields as $field) {
+            if (isset($_POST[$field]) && !is_string($_POST[$field])) {
+                $_POST[$field] = '';
+            }
+        }
+
+        // Récupération des données du formulaire.
+        $data = [
+            'owner_id'    => Auth::id(),
+            'name'        => trim($_POST['name'] ?? ''),
+            'description' => trim($_POST['description'] ?? ''),
+            'address'     => trim($_POST['address'] ?? ''),
+            'postal_code' => strtoupper(trim($_POST['postal_code'] ?? '')),
+            'province_id' => $_POST['province_id'] ?? '',
+            'city_id'     => $_POST['city_id'] ?? '',
+        ];
+
+        // Validation des champs.
+        $errors = Validator::validate($data, [
+            'name'        => 'required|max:150',
+            'address'     => 'required|max:255',
+            'postal_code' => 'required|max:7',
+            'province_id' => 'required',
+            'city_id'     => 'required',
+        ]);
+
+        // Vérifie le format du code postal canadien.
+        if (!isset($errors['postal_code'])
+            && !preg_match('/^[A-Z][0-9][A-Z] [0-9][A-Z][0-9]$/', $data['postal_code'])) {
+            $errors['postal_code'] = 'Le code postal doit respecter le format A1A 1A1.';
+        }
+
+        // Vérifie que la province existe.
+        $provinceId = filter_var($data['province_id'], FILTER_VALIDATE_INT);
+
+        if (!isset($errors['province_id'])) {
+            $province = new Province;
+
+            if ($provinceId === false || $provinceId <= 0
+                || !$province->selectId($provinceId)) {
+                $errors['province_id'] = 'La province sélectionnée est invalide.';
+            }
+        }
+
+        // Vérifie que la ville existe et appartient à la province.
+        $cityId = filter_var($data['city_id'], FILTER_VALIDATE_INT);
+
+        if (!isset($errors['city_id'])) {
+            $city = new City;
+
+            $selectedCity = $cityId !== false && $cityId > 0
+                ? $city->selectId($cityId)
+                : false;
+
+            if (!$selectedCity) {
+                $errors['city_id'] = 'La ville sélectionnée est invalide.';
+            } elseif (!isset($errors['province_id'])
+                && (int) $selectedCity['province_id'] !== $provinceId) {
+                $errors['city_id'] = 'La ville ne correspond pas à la province sélectionnée.';
+            }
+        }
+
+        // Vérifie les catégories sélectionnées.
+        $data['category_ids'] = [];
+        $categoryIds = $_POST['category_ids'] ?? [];
+
+        if (!is_array($categoryIds) || empty($categoryIds)) {
+            $errors['category_ids'] = 'Sélectionnez au moins une catégorie.';
+        } else {
+            $category = new Category;
+
+            foreach ($categoryIds as $categoryId) {
+                $id = filter_var($categoryId, FILTER_VALIDATE_INT);
+
+                if ($id === false || $id <= 0 || !$category->selectId($id)) {
+                    $errors['category_ids'] = 'Une catégorie sélectionnée est invalide.';
+                    break;
+                }
+
+                $data['category_ids'][] = $id;
+            }
+
+            // Élimine les catégories en double.
+            $data['category_ids'] = array_unique($data['category_ids']);
+        }
+
+        // Nettoie et valide les URL des images.
+        $data['images'] = ShopImage::cleanUrls($_POST['images'] ?? []);
+
+        $imageError = ShopImage::validateUrls($data['images']);
+
+        if ($imageError !== null) {
+            $errors['images'] = $imageError;
+        }
+
+        // Réaffiche le formulaire si la validation échoue.
+        if ($errors) {
+            http_response_code(422);
+
+            $this->render('shops/create', [
+                'title'      => 'Ajouter une crèmerie',
+                'errors'     => $errors,
+                'old'        => $data,
+                'provinces'  => Province::all(),
+                'cities'     => City::all(),
+                'categories' => Category::all(),
+                'scripts'    => [
+                    '/assets/js/cities.js',
+                    '/assets/js/components/image-preview.js',
+                    '/assets/js/components/repeatable-fields.js',
+                ],
+            ]);
+
+            return;
+        }
+        
+        // Enregistre la crèmerie dans la base de données.
+        try {
+            $shopId = Shop::create($data);
+        } catch (Exception $e) {
+            error_log($e->getMessage());
+
+            http_response_code(500);
+
+            $this->render('shops/create', [
+                'title'      => 'Ajouter une crèmerie',
+                'errors'     => [
+                    'general' => 'Impossible d’enregistrer la crèmerie. Veuillez réessayer.',
+                ],
+                'old'        => $data,
+                'provinces'  => Province::all(),
+                'cities'     => City::all(),
+                'categories' => Category::all(),
+                'scripts'    => [
+                    '/assets/js/cities.js',
+                    '/assets/js/components/image-preview.js',
+                    '/assets/js/components/repeatable-fields.js',
+                ],
+            ]);
+
+            return;
+        }
+
+        // Redirige vers la fiche de la nouvelle crèmerie.
+        $this->redirect('/shops/' . $shopId);
+    }
+
     /** Vérifie les droits de gestion et retourne la crèmerie. */
     private function findManageableShop(int $id): array
     {

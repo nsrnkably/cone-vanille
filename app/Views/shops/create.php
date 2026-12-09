@@ -1,8 +1,18 @@
+<?php
+$errors = $errors ?? [];
+$old = $old ?? [];
+$images = $old['images'] ?? [];
+$imageError = $errors['images'] ?? null;
+?>
+
 <div class="shop-page">
 
     <h1 class="shop-page__title">Ajouter une crèmerie</h1>
 
-    <form class="shop-form" method="post" action="/shops/create">
+    <form class="shop-form" method="post" action="/shops/create" novalidate>
+        <?php if (isset($errors['general'])): ?>
+            <p class="shop-form__error"><?= e($errors['general']) ?></p>
+        <?php endif; ?>
 
         <div class="shop-form__field shop-form__field--full">
             <label class="shop-form__label" for="name">Nom</label>
@@ -12,8 +22,14 @@
                 type="text"
                 id="name"
                 name="name"
+                value="<?= e($old['name'] ?? '') ?>"
+                maxlength="150"
                 required
             >
+
+            <?php if (isset($errors['name'])): ?>
+                <p class="shop-form__error"><?= e($errors['name']) ?></p>
+            <?php endif; ?>
         </div>
 
         <div class="shop-form__field shop-form__field--full">
@@ -26,7 +42,7 @@
                 id="description"
                 name="description"
                 rows="8"
-            ></textarea>
+            ><?= e($old['description'] ?? '') ?></textarea>
         </div>
 
         <div class="shop-form__field shop-form__field--full">
@@ -39,8 +55,14 @@
                 type="text"
                 id="address"
                 name="address"
+                value="<?= e($old['address'] ?? '') ?>"
+                maxlength="255"
                 required
             >
+
+            <?php if (isset($errors['address'])): ?>
+                <p class="shop-form__error"><?= e($errors['address']) ?></p>
+            <?php endif; ?>
         </div>
 
         <div class="shop-form__field shop-form__field--full">
@@ -53,8 +75,13 @@
                 type="text"
                 id="postal_code"
                 name="postal_code"
+                value="<?= e($old['postal_code'] ?? '') ?>"
                 required
             >
+
+            <?php if (isset($errors['postal_code'])): ?>
+                <p class="shop-form__error"><?= e($errors['postal_code']) ?></p>
+            <?php endif; ?>
         </div>
 
         <div class="shop-form__field">
@@ -71,12 +98,18 @@
                 <option value="">Choisir une province</option>
 
                 <?php foreach ($provinces as $province): ?>
-                    <option value="<?= e($province['id']) ?>">
+                    <option
+                        value="<?= e($province['id']) ?>"
+                        <?= ($old['province_id'] ?? '') == $province['id'] ? 'selected' : '' ?>
+                    >
                         <?= e($province['name']) ?>
                     </option>
                 <?php endforeach; ?>
-
             </select>
+
+            <?php if (isset($errors['province_id'])): ?>
+                <p class="shop-form__error"><?= e($errors['province_id']) ?></p>
+            <?php endif; ?>
         </div>
 
         <div class="shop-form__field">
@@ -93,11 +126,18 @@
                 <option value="">Choisir une ville</option>
 
                 <?php foreach ($cities as $city): ?>
-                    <option value="<?= e($city['id']) ?>">
+                    <option
+                        value="<?= e($city['id']) ?>"
+                        <?= ($old['city_id'] ?? '') == $city['id'] ? 'selected' : '' ?>
+                    >
                         <?= e($city['name']) ?>
                     </option>
                 <?php endforeach; ?>
             </select>
+
+            <?php if (isset($errors['city_id'])): ?>
+                <p class="shop-form__error"><?= e($errors['city_id']) ?></p>
+            <?php endif; ?>
         </div>
 
         <?php require __DIR__ . '/../partials/shop_image_fields.php'; ?>
@@ -109,15 +149,14 @@
             </legend>
 
             <?php foreach ($categories as $category): ?>
-
                 <div class="shop-form__option">
-
                     <input
                         class="shop-form__checkbox"
                         type="checkbox"
                         id="category-<?= e($category['id']) ?>"
                         name="category_ids[]"
                         value="<?= e($category['id']) ?>"
+                        <?= in_array($category['id'], $old['category_ids'] ?? []) ? 'checked' : '' ?>
                     >
 
                     <label
@@ -126,10 +165,12 @@
                     >
                         <?= e($category['name']) ?>
                     </label>
-
                 </div>
-
             <?php endforeach; ?>
+
+            <?php if (isset($errors['category_ids'])): ?>
+                <p class="shop-form__error"><?= e($errors['category_ids']) ?></p>
+            <?php endif; ?>
 
         </fieldset>
 
