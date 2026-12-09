@@ -2,7 +2,7 @@
 
 class ShopController extends Controller
 {
-    // Affiche la fiche détaillée d'une crèmerie.
+    /** Affiche la fiche détaillée d'une crèmerie. */
     public function show(int $id): void
     {
         // Récupère les informations de la crèmerie.
@@ -20,7 +20,7 @@ class ShopController extends Controller
         ]);
     }
 
-    // Affiche le formulaire de création d'une crèmerie.
+    /** Affiche le formulaire de création d'une crèmerie. */
     public function create(): void
     {
         Auth::requireRole(['owner', 'admin']);
@@ -38,11 +38,171 @@ class ShopController extends Controller
         ]);
     }
 
-    // Enregistre une nouvelle crèmerie.
+    /** Enregistre une nouvelle crèmerie. */
     public function store(): void
     {
         Auth::requireRole(['owner', 'admin']);
 
+        [$data, $errors] = $this->validateShopForm();
+
+        $data['owner_id'] = Auth::id();
+
+        // Réaffiche le formulaire si la validation échoue.
+        if ($errors) {
+            http_response_code(422);
+
+            $this->render('shops/create', [
+                'title'      => 'Ajouter une crèmerie',
+                'errors'     => $errors,
+                'old'        => $data,
+                'provinces'  => Province::all(),
+                'cities'     => City::all(),
+                'categories' => Category::all(),
+                'scripts'    => [
+                    '/assets/js/cities.js',
+                    '/assets/js/components/image-preview.js',
+                    '/assets/js/components/repeatable-fields.js',
+                ],
+            ]);
+
+            return;
+        }
+        
+        // Enregistre la crèmerie dans la base de données.
+        try {
+            $shopId = Shop::create($data);
+        } catch (Exception $e) {
+            error_log($e->getMessage());
+
+            http_response_code(500);
+
+            $this->render('shops/create', [
+                'title'      => 'Ajouter une crèmerie',
+                'errors'     => [
+                    'general' => 'Impossible d’enregistrer la crèmerie. Veuillez réessayer.',
+                ],
+                'old'        => $data,
+                'provinces'  => Province::all(),
+                'cities'     => City::all(),
+                'categories' => Category::all(),
+                'scripts'    => [
+                    '/assets/js/cities.js',
+                    '/assets/js/components/image-preview.js',
+                    '/assets/js/components/repeatable-fields.js',
+                ],
+            ]);
+
+            return;
+        }
+
+        // Redirige vers la fiche de la nouvelle crèmerie.
+        $this->redirect('/shops/' . $shopId);
+    }
+
+    /** Affiche le formulaire de modification d'une crèmerie. */
+    public function edit(int $id): void
+    {
+        $shop = $this->findManageableShop($id);
+
+        $this->render('shops/edit', [
+            'title'      => 'Modifier une crèmerie',
+            'shop'       => $shop,
+            'provinces'  => Province::all(),
+            'cities'     => City::all(),
+            'categories' => Category::all(),
+            'scripts'    => [
+                '/assets/js/cities.js',
+                '/assets/js/components/image-preview.js',
+                '/assets/js/components/repeatable-fields.js',
+            ],
+        ]);
+    }
+
+    /** Enregistre les modifications d'une crèmerie. */
+    public function update(int $id): void
+    {
+        $shop = $this->findManageableShop($id);
+
+        [$data, $errors] = $this->validateShopForm();
+
+        // Réaffiche le formulaire si la validation échoue.
+        if ($errors) {
+            http_response_code(422);
+
+            $this->render('shops/edit', [
+                'title'      => 'Modifier une crèmerie',
+                'shop'       => $shop,
+                'errors'     => $errors,
+                'old'        => $data,
+                'provinces'  => Province::all(),
+                'cities'     => City::all(),
+                'categories' => Category::all(),
+                'scripts'    => [
+                    '/assets/js/cities.js',
+                    '/assets/js/components/image-preview.js',
+                    '/assets/js/components/repeatable-fields.js',
+                ],
+            ]);
+
+            return;
+        }
+
+        // Enregistre les modifications dans la base de données.
+        try {
+            Shop::updateShop($id, $data);
+        } catch (Exception $e) {
+            error_log($e->getMessage());
+
+            http_response_code(500);
+
+            $this->render('shops/edit', [
+                'title'      => 'Modifier une crèmerie',
+                'shop'       => $shop,
+                'errors'     => [
+                    'general' => 'Impossible de modifier la crèmerie. Veuillez réessayer.',
+                ],
+                'old'        => $data,
+                'provinces'  => Province::all(),
+                'cities'     => City::all(),
+                'categories' => Category::all(),
+                'scripts'    => [
+                    '/assets/js/cities.js',
+                    '/assets/js/components/image-preview.js',
+                    '/assets/js/components/repeatable-fields.js',
+                ],
+            ]);
+
+            return;
+        }
+
+        // Redirige vers la fiche de la crèmerie modifiée.
+        $this->redirect('/shops/' . $id);
+    }
+
+    /** Vérifie les droits de gestion et retourne la crèmerie. */
+    private function findManageableShop(int $id): array
+    {
+        Auth::requireRole(['owner', 'admin']);
+
+        $shop = Shop::find($id);
+
+        if (!$shop) {
+            $this->notFound();
+        }
+
+        // Un propriétaire peut gérer uniquement ses propres crèmeries.
+        if (Auth::getRole() === 'owner'
+            && (int) $shop['owner_id'] !== Auth::id()) {
+            http_response_code(403);
+            exit('Accès non autorisé');
+        }
+
+        return $shop;
+    }
+
+    /** Récupère et valide les données du formulaire de crèmerie. */
+    private function validateShopForm(): array
+    {
         // Vérifie que les champs simples contiennent des chaînes de caractères.
         $fields = ['name', 'description', 'address', 'postal_code', 'province_id', 'city_id'];
 
@@ -54,7 +214,6 @@ class ShopController extends Controller
 
         // Récupération des données du formulaire.
         $data = [
-            'owner_id'    => Auth::id(),
             'name'        => trim($_POST['name'] ?? ''),
             'description' => trim($_POST['description'] ?? ''),
             'address'     => trim($_POST['address'] ?? ''),
@@ -141,76 +300,6 @@ class ShopController extends Controller
             $errors['images'] = $imageError;
         }
 
-        // Réaffiche le formulaire si la validation échoue.
-        if ($errors) {
-            http_response_code(422);
-
-            $this->render('shops/create', [
-                'title'      => 'Ajouter une crèmerie',
-                'errors'     => $errors,
-                'old'        => $data,
-                'provinces'  => Province::all(),
-                'cities'     => City::all(),
-                'categories' => Category::all(),
-                'scripts'    => [
-                    '/assets/js/cities.js',
-                    '/assets/js/components/image-preview.js',
-                    '/assets/js/components/repeatable-fields.js',
-                ],
-            ]);
-
-            return;
-        }
-        
-        // Enregistre la crèmerie dans la base de données.
-        try {
-            $shopId = Shop::create($data);
-        } catch (Exception $e) {
-            error_log($e->getMessage());
-
-            http_response_code(500);
-
-            $this->render('shops/create', [
-                'title'      => 'Ajouter une crèmerie',
-                'errors'     => [
-                    'general' => 'Impossible d’enregistrer la crèmerie. Veuillez réessayer.',
-                ],
-                'old'        => $data,
-                'provinces'  => Province::all(),
-                'cities'     => City::all(),
-                'categories' => Category::all(),
-                'scripts'    => [
-                    '/assets/js/cities.js',
-                    '/assets/js/components/image-preview.js',
-                    '/assets/js/components/repeatable-fields.js',
-                ],
-            ]);
-
-            return;
-        }
-
-        // Redirige vers la fiche de la nouvelle crèmerie.
-        $this->redirect('/shops/' . $shopId);
-    }
-
-    /** Vérifie les droits de gestion et retourne la crèmerie. */
-    private function findManageableShop(int $id): array
-    {
-        Auth::requireRole(['owner', 'admin']);
-
-        $shop = Shop::find($id);
-
-        if (!$shop) {
-            $this->notFound();
-        }
-
-        // Un propriétaire peut gérer uniquement ses propres crèmeries.
-        if (Auth::getRole() === 'owner'
-            && (int) $shop['owner_id'] !== Auth::id()) {
-            http_response_code(403);
-            exit('Accès non autorisé');
-        }
-
-        return $shop;
+        return [$data, $errors];
     }
 }

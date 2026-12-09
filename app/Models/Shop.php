@@ -68,6 +68,7 @@ class Shop extends CRUD
     public static function find(int $id): ?array
     {
         $sql = "SELECT s.*, c.name AS city, p.name AS province,
+                    c.province_id AS province_id,
                     (SELECT ROUND(AVG(r.rating), 1)
                         FROM review r
                         WHERE r.shop_id = s.id) AS average_rating
