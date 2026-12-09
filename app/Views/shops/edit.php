@@ -28,7 +28,7 @@ $imageError = $errors['images'] ?? null;
 
     <h1 class="shop-page__title">Modifier une crèmerie</h1>
 
-    <form class="shop-form" method="post" action="/shops/<?= e($shop['id']) ?>/edit" novalidate>
+    <form class="shop-form" method="post" action="/shops/<?= e($shop['id']) ?>/edit" data-validate data-error-class="shop-form__error">
         <?php if (isset($errors['general'])): ?>
             <p class="shop-form__error"><?= e($errors['general']) ?></p>
         <?php endif; ?>
@@ -47,7 +47,7 @@ $imageError = $errors['images'] ?? null;
             >
 
             <?php if (isset($errors['name'])): ?>
-                <p class="shop-form__error"><?= e($errors['name']) ?></p>
+                <p id="name-error" class="shop-form__error"><?= e($errors['name']) ?></p>
             <?php endif; ?>
         </div>
 
@@ -80,7 +80,7 @@ $imageError = $errors['images'] ?? null;
             >
 
             <?php if (isset($errors['address'])): ?>
-                <p class="shop-form__error"><?= e($errors['address']) ?></p>
+                <p id="address-error" class="shop-form__error"><?= e($errors['address']) ?></p>
             <?php endif; ?>
         </div>
 
@@ -99,7 +99,7 @@ $imageError = $errors['images'] ?? null;
             >
 
             <?php if (isset($errors['postal_code'])): ?>
-                <p class="shop-form__error"><?= e($errors['postal_code']) ?></p>
+                <p id="postal_code-error" class="shop-form__error"><?= e($errors['postal_code']) ?></p>
             <?php endif; ?>
         </div>
 
@@ -127,7 +127,7 @@ $imageError = $errors['images'] ?? null;
             </select>
 
             <?php if (isset($errors['province_id'])): ?>
-                <p class="shop-form__error"><?= e($errors['province_id']) ?></p>
+                <p id="province-error" class="shop-form__error"><?= e($errors['province_id']) ?></p>
             <?php endif; ?>
         </div>
 
@@ -155,7 +155,7 @@ $imageError = $errors['images'] ?? null;
             </select>
 
             <?php if (isset($errors['city_id'])): ?>
-                <p class="shop-form__error"><?= e($errors['city_id']) ?></p>
+                <p id="city-error" class="shop-form__error"><?= e($errors['city_id']) ?></p>
             <?php endif; ?>
         </div>
 

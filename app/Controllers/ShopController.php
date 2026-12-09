@@ -25,16 +25,8 @@ class ShopController extends Controller
     {
         Auth::requireRole(['owner', 'admin']);
 
-        $this->render('shops/create', [
-            'title'      => 'Ajouter une crèmerie',
-            'provinces'  => Province::all(),
-            'cities'     => City::all(),
-            'categories' => Category::all(),
-            'scripts'    => [
-                '/assets/js/cities.js',
-                '/assets/js/components/image-preview.js',
-                '/assets/js/components/repeatable-fields.js',
-            ],
+        $this->renderShopForm('shops/create', [
+            'title' => 'Ajouter une crèmerie',
         ]);
     }
 
@@ -51,23 +43,15 @@ class ShopController extends Controller
         if ($errors) {
             http_response_code(422);
 
-            $this->render('shops/create', [
-                'title'      => 'Ajouter une crèmerie',
-                'errors'     => $errors,
-                'old'        => $data,
-                'provinces'  => Province::all(),
-                'cities'     => City::all(),
-                'categories' => Category::all(),
-                'scripts'    => [
-                    '/assets/js/cities.js',
-                    '/assets/js/components/image-preview.js',
-                    '/assets/js/components/repeatable-fields.js',
-                ],
+            $this->renderShopForm('shops/create', [
+                'title'  => 'Ajouter une crèmerie',
+                'errors' => $errors,
+                'old'    => $data,
             ]);
 
             return;
         }
-        
+
         // Enregistre la crèmerie dans la base de données.
         try {
             $shopId = Shop::create($data);
@@ -76,20 +60,12 @@ class ShopController extends Controller
 
             http_response_code(500);
 
-            $this->render('shops/create', [
-                'title'      => 'Ajouter une crèmerie',
-                'errors'     => [
+            $this->renderShopForm('shops/create', [
+                'title'  => 'Ajouter une crèmerie',
+                'errors' => [
                     'general' => 'Impossible d’enregistrer la crèmerie. Veuillez réessayer.',
                 ],
-                'old'        => $data,
-                'provinces'  => Province::all(),
-                'cities'     => City::all(),
-                'categories' => Category::all(),
-                'scripts'    => [
-                    '/assets/js/cities.js',
-                    '/assets/js/components/image-preview.js',
-                    '/assets/js/components/repeatable-fields.js',
-                ],
+                'old' => $data,
             ]);
 
             return;
@@ -104,17 +80,9 @@ class ShopController extends Controller
     {
         $shop = $this->findManageableShop($id);
 
-        $this->render('shops/edit', [
-            'title'      => 'Modifier une crèmerie',
-            'shop'       => $shop,
-            'provinces'  => Province::all(),
-            'cities'     => City::all(),
-            'categories' => Category::all(),
-            'scripts'    => [
-                '/assets/js/cities.js',
-                '/assets/js/components/image-preview.js',
-                '/assets/js/components/repeatable-fields.js',
-            ],
+        $this->renderShopForm('shops/edit', [
+            'title' => 'Modifier une crèmerie',
+            'shop'  => $shop,
         ]);
     }
 
@@ -129,19 +97,11 @@ class ShopController extends Controller
         if ($errors) {
             http_response_code(422);
 
-            $this->render('shops/edit', [
-                'title'      => 'Modifier une crèmerie',
-                'shop'       => $shop,
-                'errors'     => $errors,
-                'old'        => $data,
-                'provinces'  => Province::all(),
-                'cities'     => City::all(),
-                'categories' => Category::all(),
-                'scripts'    => [
-                    '/assets/js/cities.js',
-                    '/assets/js/components/image-preview.js',
-                    '/assets/js/components/repeatable-fields.js',
-                ],
+            $this->renderShopForm('shops/edit', [
+                'title'  => 'Modifier une crèmerie',
+                'shop'   => $shop,
+                'errors' => $errors,
+                'old'    => $data,
             ]);
 
             return;
@@ -155,21 +115,13 @@ class ShopController extends Controller
 
             http_response_code(500);
 
-            $this->render('shops/edit', [
-                'title'      => 'Modifier une crèmerie',
-                'shop'       => $shop,
-                'errors'     => [
+            $this->renderShopForm('shops/edit', [
+                'title'  => 'Modifier une crèmerie',
+                'shop'   => $shop,
+                'errors' => [
                     'general' => 'Impossible de modifier la crèmerie. Veuillez réessayer.',
                 ],
-                'old'        => $data,
-                'provinces'  => Province::all(),
-                'cities'     => City::all(),
-                'categories' => Category::all(),
-                'scripts'    => [
-                    '/assets/js/cities.js',
-                    '/assets/js/components/image-preview.js',
-                    '/assets/js/components/repeatable-fields.js',
-                ],
+                'old' => $data,
             ]);
 
             return;
@@ -198,6 +150,25 @@ class ShopController extends Controller
         }
 
         return $shop;
+    }
+
+    /** Affiche un formulaire de crèmerie avec ses données communes. */
+    private function renderShopForm(string $view, array $data): void
+    {
+        // Récupère les données nécessaires aux formulaires.
+        $data['provinces'] = Province::all();
+        $data['cities'] = City::all();
+        $data['categories'] = Category::all();
+
+        // Charge les scripts nécessaires aux formulaires.
+        $data['scripts'] = [
+            '/assets/js/cities.js',
+            '/assets/js/components/image-preview.js',
+            '/assets/js/components/repeatable-fields.js',
+            '/assets/js/validation.js',
+        ];
+
+        $this->render($view, $data);
     }
 
     /** Récupère et valide les données du formulaire de crèmerie. */
