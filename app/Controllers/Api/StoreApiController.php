@@ -1,0 +1,81 @@
+<?php
+
+class StoreApiController extends Controller
+{
+    private const SORTS = ['name', 'rating', 'newest'];
+    private const DEFAULT_IMAGE = '/assets/img/logo-cone-cremerie-final.svg';
+
+    /**
+     * GET /api/stores
+     * Renvoie en JSON les crèmeries qui correspondent aux filtres.
+     */
+    public function index(): void
+    {
+        $filters = $this->readFilters($_GET);
+
+        try {
+            $shops = Shop::search($filters);
+        } catch (PDOException $e) {
+            $this->json(['error' => 'Impossible de charger les crèmeries.'], 500);
+            return;
+        }
+
+        $this->json([
+            'shops' => array_map(fn(array $shop) => $this->formatShop($shop), $shops),
+        ]);
+    }
+
+    /**
+     * Valide les paramètres de recherche (mêmes règles que HomeController).
+     */
+    private function readFilters(array $query): array
+    {
+        $q = is_string($query['q'] ?? null) ? trim($query['q']) : '';
+
+        $cityId = filter_var($query['city_id'] ?? '', FILTER_VALIDATE_INT, [
+            'options' => ['min_range' => 1],
+        ]);
+
+        $categories = $query['categories'] ?? [];
+        if (!is_array($categories)) {
+            $categories = [$categories];
+        }
+        $categories = array_map('intval', $categories);
+        $categories = array_values(array_unique(array_filter($categories, fn($id) => $id > 0)));
+
+        $sort = $query['sort'] ?? 'name';
+        if (!in_array($sort, self::SORTS, true)) {
+            $sort = 'name';
+        }
+
+        return [
+            'q'          => $q,
+            'city_id'    => $cityId === false ? null : $cityId,
+            'categories' => $categories,
+            'sort'       => $sort,
+        ];
+    }
+
+    /**
+     * Met une crèmerie dans le format attendu par live-search.js.
+     */
+    private function formatShop(array $shop): array
+    {
+        return [
+            'id'          => (int) $shop['id'],
+            'name'        => $shop['name'],
+            'description' => $shop['description'],
+            'image'       => [
+                'url'     => $shop['image_url'] ?? self::DEFAULT_IMAGE,
+                'caption' => $shop['name'],
+            ],
+            'address'     => [
+                'street'   => $shop['address'],
+                'city'     => $shop['city'],
+                'province' => $shop['province'],
+            ],
+            'average_rating' => $shop['average_rating'] === null ? null : (float) $shop['average_rating'],
+            'categories'     => $shop['categories'] ? explode(', ', $shop['categories']) : [],
+        ];
+    }
+}

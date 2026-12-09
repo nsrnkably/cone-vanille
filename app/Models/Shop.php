@@ -64,10 +64,51 @@ class Shop extends CRUD
         return $stmt->fetchAll();
     }
 
-    /** Retourne une crèmerie avec sa ville, sa province et ses images. */
+    /** Retourne une crèmerie avec sa ville, sa province, ses images, ses catégories et sa note moyenne. */
     public static function find(int $id): ?array
     {
-        return null;
+        $sql = "SELECT s.*, c.name AS city, p.name AS province,
+                    (SELECT ROUND(AVG(r.rating), 1)
+                        FROM review r
+                        WHERE r.shop_id = s.id) AS average_rating
+                FROM shop s
+                JOIN city c ON c.id = s.city_id
+                JOIN province p ON p.id = c.province_id
+                WHERE s.id = :id";
+
+        $stmt = self::db()->prepare($sql);
+        $stmt->execute(['id' => $id]);
+
+        $shop = $stmt->fetch();
+
+        if (!$shop) {
+            return null;
+        }
+
+        // Récupère les catégories associées à la crèmerie.
+        $sql = "SELECT cat.id, cat.name
+                FROM category cat
+                JOIN shop_has_category shc ON shc.category_id = cat.id
+                WHERE shc.shop_id = :id
+                ORDER BY cat.name";
+
+        $stmt = self::db()->prepare($sql);
+        $stmt->execute(['id' => $id]);
+
+        $shop['categories'] = $stmt->fetchAll();
+
+        // Récupère les images de la crèmerie dans l'ordre de leur position.
+        $sql = "SELECT id, image_url, position
+                FROM shop_image
+                WHERE shop_id = :id
+                ORDER BY position";
+
+        $stmt = self::db()->prepare($sql);
+        $stmt->execute(['id' => $id]);
+
+        $shop['images'] = $stmt->fetchAll();
+
+        return $shop;
     }
 
     /** Crée une crèmerie et retourne son id. */
