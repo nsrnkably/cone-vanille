@@ -205,7 +205,7 @@ class Shop extends CRUD
         } catch (PDOException $e) {
             if ((int) $e->errorInfo[1] === 1451) {
                 throw new RuntimeException(
-                    'Impossible de supprimer une crèmerie associée à des produits.'
+                    'Impossible de supprimer une crèmerie dont des produits ont déjà été commandés.'
                 );
             }
 
