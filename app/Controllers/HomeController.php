@@ -23,7 +23,7 @@ class HomeController extends Controller
             'shops'      => Shop::search($filters),
             'filters'    => $filters,
             'categories' => Category::all(),
-            'cities'     => [],   // TODO : City::all() quand le fichier de Susan sera fusionné
+            'cities'     => City::withShops(),
         ]);
     }
 }
