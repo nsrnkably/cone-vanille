@@ -68,6 +68,7 @@ class Shop extends CRUD
     public static function find(int $id): ?array
     {
         $sql = "SELECT s.*, c.name AS city, p.name AS province,
+                    c.province_id AS province_id,
                     (SELECT ROUND(AVG(r.rating), 1)
                         FROM review r
                         WHERE r.shop_id = s.id) AS average_rating
@@ -114,22 +115,130 @@ class Shop extends CRUD
     /** Crée une crèmerie et retourne son id. */
     public static function create(array $data): int
     {
-        return 0;
+        $db = self::db();
+        $db->beginTransaction();
+
+        try {
+            $shop = new Shop();
+
+            $shopId = $shop->insert([
+                'owner_id'    => $data['owner_id'],
+                'city_id'     => $data['city_id'],
+                'name'        => $data['name'],
+                'description' => $data['description'],
+                'address'     => $data['address'],
+                'postal_code' => $data['postal_code'],
+                'latitude'    => $data['latitude'] ?? null,
+                'longitude'   => $data['longitude'] ?? null,
+            ]);
+
+            if ($shopId === false) {
+                throw new RuntimeException(
+                    'Impossible de créer la crèmerie.'
+                );
+            }
+
+            self::saveCategories($db, $shopId, $data);
+
+            // Enregistre les images de la crèmerie.
+            ShopImage::replaceForShop($shopId, $data['images']);
+
+            $db->commit();
+
+            return $shopId;
+
+        } catch (Throwable $e) {
+            $db->rollBack();
+            throw $e;
+        }
     }
 
     /** Modifie une crèmerie. */
     public static function updateShop(int $id, array $data): void
     {
+        $db = self::db();
+        $db->beginTransaction();
+
+        try {
+            $shop = new Shop();
+
+            $updated = $shop->update([
+                'city_id'     => $data['city_id'],
+                'name'        => $data['name'],
+                'description' => $data['description'],
+                'address'     => $data['address'],
+                'postal_code' => $data['postal_code'],
+            ], $id);
+
+            if (!$updated) {
+                throw new RuntimeException(
+                    'Impossible de modifier la crèmerie.'
+                );
+            }
+
+            // Supprime les anciennes associations aux catégories.
+            $stmt = $db->prepare(
+                'DELETE FROM shop_has_category WHERE shop_id = :id'
+            );
+            $stmt->execute(['id' => $id]);
+
+            // Enregistre les nouvelles catégories.
+            self::saveCategories($db, $id, $data);
+
+            // Remplace les images de la crèmerie.
+            ShopImage::replaceForShop($id, $data['images']);
+
+            $db->commit();
+
+        } catch (Throwable $e) {
+            $db->rollBack();
+            throw $e;
+        }
     }
 
     /** Supprime une crèmerie. */
     public static function deleteShop(int $id): void
     {
+        $shop = new Shop();
+
+        try {
+            $deleted = $shop->delete($id);
+        } catch (PDOException $e) {
+            if ((int) $e->errorInfo[1] === 1451) {
+                throw new RuntimeException(
+                    'Impossible de supprimer une crèmerie dont des produits ont déjà été commandés.'
+                );
+            }
+
+            throw $e;
+        }
+
+        if (!$deleted) {
+            throw new RuntimeException(
+                'Impossible de supprimer la crèmerie.'
+            );
+        }
     }
 
     /** Retourne les crèmeries d'un propriétaire. */
     public static function byOwner(int $ownerId): array
     {
         return [];
+    }
+
+    /** Enregistre les catégories d'une crèmerie. */
+    private static function saveCategories(PDO $db, int $shopId, array $data): void
+    {
+        $stmt = $db->prepare(
+            'INSERT INTO shop_has_category (shop_id, category_id)
+            VALUES (:shop_id, :category_id)'
+        );
+
+        foreach ($data['category_ids'] ?? [] as $categoryId) {
+            $stmt->execute([
+                'shop_id'     => $shopId,
+                'category_id' => $categoryId,
+            ]);
+        }
     }
 }

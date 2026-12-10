@@ -512,6 +512,11 @@ body.dark .shop-page__title {
 .shop-form__errors,
 .shop-form__error {
   margin: 0;
+  color: var(--color-dark-cherry);
+}
+
+body.dark .shop-form__errors,
+body.dark .shop-form__error {
   color: var(--color-strawberry-red);
 }
 
