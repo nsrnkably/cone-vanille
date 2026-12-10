@@ -164,7 +164,7 @@ class ShopController extends Controller
                 'message' => 'Crèmerie supprimée.',
             ];
 
-            $this->redirect('/');
+            $this->redirect('/shops/owned');
 
         } catch (PDOException $e) {
             error_log($e->getMessage());
