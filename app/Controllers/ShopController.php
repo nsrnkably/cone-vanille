@@ -19,4 +19,17 @@ class ShopController extends Controller
             'shop'  => $shop,
         ]);
     }
+
+    // Affiche les crèmeries de l'utilisateur connecté.
+    public function owned(): void
+    {
+        Auth::requireRole(['owner', 'admin']);
+
+        $shops = Shop::byOwner(Auth::id());
+
+        $this->render('shops/owned', [
+            'title' => 'Mes crèmeries',
+            'shops' => $shops,
+        ]);
+    }
 }

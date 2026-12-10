@@ -27,6 +27,12 @@ class Shop extends CRUD
                 WHERE 1 = 1";
         $params = [];
 
+        // Filtre les crèmeries selon leur propriétaire.
+        if (isset($filters['owner_id'])) {
+            $sql .= " AND s.owner_id = :owner_id";
+            $params['owner_id'] = $filters['owner_id'];
+        }
+
         if (!empty($filters['q'])) {
             $sql .= " AND s.name LIKE :q";
             $params['q'] = '%' . $filters['q'] . '%';
@@ -130,6 +136,6 @@ class Shop extends CRUD
     /** Retourne les crèmeries d'un propriétaire. */
     public static function byOwner(int $ownerId): array
     {
-        return [];
+        return self::search(['owner_id' => $ownerId]);
     }
 }
