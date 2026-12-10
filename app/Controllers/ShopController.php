@@ -20,6 +20,24 @@ class ShopController extends Controller
         ]);
     }
 
+    /** Affiche les crèmeries selon le rôle de l'utilisateur. */
+    public function owned(): void
+    {
+        Auth::requireRole(['owner', 'admin']);
+
+        // L'administrateur peut consulter toutes les crèmeries.
+        if (Auth::getRole() === 'admin') {
+            $shops = Shop::search();
+        } else {
+            $shops = Shop::byOwner(Auth::id());
+        }
+
+        $this->render('shops/owned', [
+            'title' => 'Mes crèmeries',
+            'shops' => $shops,
+        ]);
+    }
+
     /** Affiche le formulaire de création d'une crèmerie. */
     public function create(): void
     {
