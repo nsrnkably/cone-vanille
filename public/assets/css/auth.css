@@ -171,17 +171,17 @@
 
 .auth-form__error {
     margin: 0;
-    color: var(--color-strawberry-red);
+    color: var(--color-dark-cherry);
     font-size: 0.85rem;
 }
 
 .auth-form__alert {
 	margin: 0 0 16px;
 	padding: 12px 14px;
-	border-left: 4px solid var(--color-strawberry-red);
+	border-left: 4px solid var(--color-dark-cherry);
 	border-radius: 8px;
-	background: color-mix(in srgb, var(--color-strawberry-red) 10%, var(--color-white));
-	color: var(--color-strawberry-red);
+	background: color-mix(in srgb, var(--color-dark-cherry) 10%, var(--color-white));
+	color: var(--color-dark-cherry);
 	font-size: 0.85rem;
 	font-weight: 600;
 }
@@ -194,6 +194,11 @@
 	font-size: 0.75rem;
 	font-weight: 400;
 	opacity: 0.7;
+}
+
+/* Message de validation du mot de passe. */
+.auth-form__feedback {
+    color: var(--color-dark-cherry);
 }
 
 /* Message de confirmation du mot de passe valide. */
@@ -249,7 +254,9 @@ body.dark .auth-form__toggle-password:hover {
 }
 
 body.dark .auth-form__alert {
-	background: color-mix(in srgb, var(--color-strawberry-red) 18%, var(--color-chocolate-background));
+        background: color-mix(in srgb, var(--color-strawberry-red) 18%, var(--color-chocolate-background));
+        border-color: var(--color-strawberry-red);
+        color: var(--color-strawberry-red);
 }
 
 body.dark .auth-form__hint {
@@ -258,7 +265,11 @@ body.dark .auth-form__hint {
 }
 
 body.dark .auth-form__error {
-    color: var(--color-dark-cherry);
+    color: var(--color-strawberry-red);
+}
+
+body.dark .auth-form__feedback:not(.is-valid) {
+    color: var(--color-strawberry-red);
 }
 
 body.dark .auth-card__switch a {
