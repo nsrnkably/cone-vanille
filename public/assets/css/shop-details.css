@@ -142,7 +142,6 @@ body.dark .shop-detail .shop-detail__header {
   display: flex;
   margin: 0;
   flex-direction: column;
-  height: 100%;
   overflow: hidden;
   padding: 0;
   border: 1px solid var(--color-dark-mint-green);
@@ -176,6 +175,7 @@ body.dark .shop-detail .shop-detail__header {
   height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  border-radius: 0;
   background: var(--color-dark-mint-green);
 }
 
