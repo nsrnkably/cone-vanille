@@ -1,4 +1,5 @@
 <?php
+/** @var array $shop */
 // Vérifie si l'utilisateur peut modifier la crèmerie.
 $canEdit = Auth::getRole() === 'admin'
     || (Auth::getRole() === 'owner'
