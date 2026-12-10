@@ -141,6 +141,11 @@ class ShopController extends Controller
         try {
             Shop::deleteShop($id);
 
+            // Enregistre le message de confirmation.
+            $_SESSION['flash'] = [
+                'message' => 'Crèmerie supprimée.',
+            ];
+
             $this->redirect('/');
 
         } catch (PDOException $e) {

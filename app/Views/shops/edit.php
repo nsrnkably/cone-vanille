@@ -208,7 +208,9 @@ $imageError = $errors['images'] ?? null;
 
         <p>Cette action supprimera définitivement la crèmerie.</p>
 
-        <form method="post" action="/shops/<?= e($shop['id']) ?>/delete">
+        <form method="post"
+            action="/shops/<?= e($shop['id']) ?>/delete"
+            onsubmit="return confirm('Voulez-vous vraiment supprimer cette crèmerie ?');">
 
             <button class="shop-page__delete-button" type="submit">
                 Supprimer la crèmerie
