@@ -202,4 +202,20 @@ $imageError = $errors['images'] ?? null;
 
     </form>
 
+    <section class="shop-page__delete">
+
+        <h2>Supprimer la crèmerie</h2>
+
+        <p>Cette action supprimera définitivement la crèmerie.</p>
+
+        <form method="post" action="/shops/<?= e($shop['id']) ?>/delete">
+
+            <button class="shop-page__delete-button" type="submit">
+                Supprimer la crèmerie
+            </button>
+
+        </form>
+
+    </section>
+
 </div>

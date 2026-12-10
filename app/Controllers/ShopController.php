@@ -131,6 +131,41 @@ class ShopController extends Controller
         $this->redirect('/shops/' . $id);
     }
 
+    /** Supprime une crèmerie. */
+    public function delete(int $id): void
+    {
+        // Vérifie que l'utilisateur est autorisé à gérer la crèmerie.
+        $shop = $this->findManageableShop($id);
+
+        // Supprime la crèmerie de la base de données.
+        try {
+            Shop::deleteShop($id);
+
+            $this->redirect('/');
+
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+
+            http_response_code(500);
+
+            $message = 'Impossible de supprimer la crèmerie. Veuillez réessayer.';
+
+        } catch (RuntimeException $e) {
+            http_response_code(409);
+
+            $message = $e->getMessage();
+        }
+
+        // Réaffiche la fiche de la crèmerie avec le message d'erreur.
+        $this->render('shops/show', [
+            'title' => $shop['name'],
+            'shop'  => $shop,
+            'flash' => [
+                'message' => $message,
+            ],
+        ]);
+    }
+
     /** Vérifie les droits de gestion et retourne la crèmerie. */
     private function findManageableShop(int $id): array
     {
