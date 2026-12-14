@@ -13,10 +13,14 @@ class ShopController extends Controller
             $this->notFound();
         }
 
+        // Récupère les avis associés à la crèmerie.
+        $reviews = Review::byShop($id);
+
         // Transmet les informations à la vue.
         $this->render('shops/show', [
-            'title' => $shop['name'],
-            'shop'  => $shop,
+            'title'   => $shop['name'],
+            'shop'    => $shop,
+            'reviews' => $reviews,
         ]);
     }
 

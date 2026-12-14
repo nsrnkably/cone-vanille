@@ -1,5 +1,6 @@
 <?php
 /** @var array $shop */
+/** @var array $reviews */
 // Vérifie si l'utilisateur peut modifier la crèmerie.
 $canEdit = Auth::getRole() === 'admin'
     || (Auth::getRole() === 'owner'
@@ -104,3 +105,63 @@ $canEdit = Auth::getRole() === 'admin'
     <?php endif; ?>
 
 </article>
+
+<section class="shop-reviews">
+
+    <h2 class="shop-reviews__title">Avis</h2>
+
+    <?php if ($shop['average_rating'] !== null): ?>
+
+        <p class="shop-reviews__summary">
+            Note moyenne : <?= e($shop['average_rating']) ?>/5
+        </p>
+
+    <?php endif; ?>
+
+    <?php if (empty($reviews)): ?>
+
+        <p class="shop-reviews__empty">
+            Aucun avis pour le moment.
+        </p>
+
+    <?php else: ?>
+
+        <ul class="shop-reviews__list">
+
+            <?php foreach ($reviews as $review): ?>
+
+                <li class="shop-reviews__item">
+
+                    <header class="shop-reviews__header">
+
+                        <p class="shop-reviews__author">
+                            <?= e($review['first_name']) ?>
+                            <?= e($review['last_name']) ?>
+                        </p>
+
+                        <p class="shop-reviews__rating">
+                            <?= e($review['rating']) ?>/5
+                        </p>
+
+                        <time
+                            class="shop-reviews__date"
+                            datetime="<?= e(substr($review['created_at'], 0, 10)) ?>"
+                        >
+                            <?= e(date('d/m/Y', strtotime($review['created_at']))) ?>
+                        </time>
+
+                    </header>
+
+                    <p class="shop-reviews__text">
+                        <?= e($review['comment']) ?>
+                    </p>
+
+                </li>
+
+            <?php endforeach; ?>
+
+        </ul>
+
+    <?php endif; ?>
+
+</section>
