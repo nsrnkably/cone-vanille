@@ -93,6 +93,7 @@ function createTextField() {
     textarea.name = "text";
     textarea.rows = 8;
     textarea.required = true;
+    textarea.maxLength = 400;
 
     container.append(label, textarea);
 

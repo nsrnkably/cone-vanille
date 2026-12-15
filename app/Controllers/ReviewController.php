@@ -104,6 +104,11 @@ class ReviewController extends Controller
                         return;
                     }
 
+                    // Enregistre le message de confirmation.
+                    $_SESSION['flash'] = [
+                        'message' => 'Avis publié.',
+                    ];
+
                     // Redirige vers la fiche sans JavaScript.
                     $this->redirect('/shops/' . $id);
                 }
@@ -158,10 +163,10 @@ class ReviewController extends Controller
             'text'   => trim($_POST['text'] ?? ''),
         ];
 
-        // Vérifie les champs obligatoires.
+        // Vérifie les champs obligatoires et la longueur du commentaire.
         $errors = Validator::validate($data, [
             'rating' => 'required',
-            'text'   => 'required',
+            'text'   => 'required|min:1|max:400',
         ]);
 
         // Vérifie que la note est comprise entre 1 et 5.

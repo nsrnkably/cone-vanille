@@ -65,6 +65,7 @@ $old = $old ?? [];
                 id="review-text"
                 name="text"
                 rows="8"
+                maxlength="400"
                 required
             ><?= e($old['text'] ?? '') ?></textarea>
 
