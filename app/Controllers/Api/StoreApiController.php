@@ -15,13 +15,18 @@ class StoreApiController extends Controller
 
         try {
             $shops = Shop::search($filters);
+
+            // Favoris du client connecté (null pour les visiteurs, propriétaires et admin).
+            $favoriteIds = Auth::getRole() === 'client'
+                ? Favorite::shopIdsForUser(Auth::id())
+                : null;
         } catch (PDOException $e) {
-            $this->json(['error' => 'Impossible de charger les crèmeries.'], 500);
+            $this->json(['errors' => ['general' => 'Impossible de charger les crèmeries.']], 500);
             return;
         }
 
         $this->json([
-            'shops' => array_map(fn(array $shop) => $this->formatShop($shop), $shops),
+            'shops' => array_map(fn(array $shop) => $this->formatShop($shop, $favoriteIds), $shops),
         ]);
     }
 
@@ -59,7 +64,7 @@ class StoreApiController extends Controller
     /**
      * Met une crèmerie dans le format attendu par live-search.js.
      */
-    private function formatShop(array $shop): array
+    private function formatShop(array $shop, ?array $favoriteIds): array
     {
         return [
             'id'          => (int) $shop['id'],
@@ -76,6 +81,7 @@ class StoreApiController extends Controller
             ],
             'average_rating' => $shop['average_rating'] === null ? null : (float) $shop['average_rating'],
             'categories'     => $shop['categories'] ? explode(', ', $shop['categories']) : [],
+            'is_favorite'    => $favoriteIds === null ? null : in_array((int) $shop['id'], $favoriteIds, true),
         ];
     }
 }
