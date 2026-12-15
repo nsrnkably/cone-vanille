@@ -1,4 +1,7 @@
-<?php /** @var array $shops */ ?>
+<?php /** @var array $shops */
+$favoriteIds = $favoriteIds ?? [];
+$isClient = Auth::getRole() === 'client';
+?>
 <?php if ($shops): ?>
 	<p><?= count($shops) ?> crèmerie(s)</p>
 	<ol>
@@ -28,6 +31,14 @@
 								<li><?= e($categoryName) ?></li>
 							<?php endforeach; ?>
 						</ul>
+					<?php endif; ?>
+					<?php if ($isClient): ?>
+						<?php $isFavorite = in_array((int) $shop['id'], $favoriteIds, true); ?>
+						<favorite-toggle>
+							<form method="post" action="/shops/<?= (int) $shop['id'] ?>/favorites<?= $isFavorite ? '/delete' : '' ?>">
+								<button type="submit"><?= $isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris' ?></button>
+							</form>
+						</favorite-toggle>
 					<?php endif; ?>
 				</article>
 			</li>

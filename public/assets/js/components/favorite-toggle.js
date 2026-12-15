@@ -8,7 +8,7 @@ class FavoriteToggle extends HTMLElement {
      * Prépare le formulaire et associe l'événement de soumission.
      * @returns {void}
      */
-    
+
     connectedCallback() {
         if (this.form) return;
 
@@ -79,8 +79,13 @@ class FavoriteToggle extends HTMLElement {
      * @returns {Promise<void>}
      */
     async sendFavoriteRequest() {
+        // Indique au serveur que la demande vient du JavaScript (même convention que les avis).
+        const body = new FormData();
+        body.append("format", "json");
+
         const response = await fetch(this.form.action, {
-            method: "POST"
+            method: "POST",
+            body,
         });
 
         if (!response.ok) {
