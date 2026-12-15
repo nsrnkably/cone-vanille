@@ -16,11 +16,17 @@ class ShopController extends Controller
         // Récupère les avis associés à la crèmerie.
         $reviews = Review::byShop($id);
 
+        // Vérifie si le client peut publier un avis.
+        $canReview = Auth::check()
+            && Auth::getRole() === 'client'
+            && !Review::existsForUser($id, Auth::id());
+
         // Transmet les informations à la vue.
         $this->render('shops/show', [
             'title'   => $shop['name'],
             'shop'    => $shop,
             'reviews' => $reviews,
+            'canReview' => $canReview,
         ]);
     }
 

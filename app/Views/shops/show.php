@@ -1,6 +1,13 @@
 <?php
 /** @var array $shop */
 /** @var array $reviews */
+/** @var bool $canReview */
+
+// Charge le script de publication des avis.
+$scripts = [
+    '/assets/js/reviews.js',
+];
+
 // Vérifie si l'utilisateur peut modifier la crèmerie.
 $canEdit = Auth::getRole() === 'admin'
     || (Auth::getRole() === 'owner'
@@ -163,5 +170,18 @@ $canEdit = Auth::getRole() === 'admin'
         </ul>
 
     <?php endif; ?>
+
+    <?php if ($showReviewForm ?? false): ?>
+
+            <?php require __DIR__ . '/../reviews/create.php'; ?>
+
+        <?php elseif ($canReview): ?>
+
+            <a class="shop-reviews__create-link"
+            href="/shops/<?= e($shop['id']) ?>/reviews/create">
+                Écrire un avis
+            </a>
+
+        <?php endif; ?>
 
 </section>
