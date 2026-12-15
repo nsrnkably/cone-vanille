@@ -62,7 +62,7 @@ class Router
 
         if ($wrongMethod) {
             http_response_code(405);
-            echo 'Méthode non permise';
+            View::render('errors/405', ['title' => 'Méthode non permise']);
             return;
         }
 

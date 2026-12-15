@@ -209,7 +209,8 @@ class ShopController extends Controller
         if (Auth::getRole() === 'owner'
             && (int) $shop['owner_id'] !== Auth::id()) {
             http_response_code(403);
-            exit('Accès non autorisé');
+            View::render('errors/403', ['title' => 'Accès non autorisé']);
+            exit;
         }
 
         return $shop;
