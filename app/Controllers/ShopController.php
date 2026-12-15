@@ -13,10 +13,20 @@ class ShopController extends Controller
             $this->notFound();
         }
 
+        // Récupère les avis associés à la crèmerie.
+        $reviews = Review::byShop($id);
+
+        // Vérifie si le client peut publier un avis.
+        $canReview = Auth::check()
+            && Auth::getRole() === 'client'
+            && !Review::existsForUser($id, Auth::id());
+
         // Transmet les informations à la vue.
         $this->render('shops/show', [
-            'title' => $shop['name'],
-            'shop'  => $shop,
+            'title'   => $shop['name'],
+            'shop'    => $shop,
+            'reviews' => $reviews,
+            'canReview' => $canReview,
         ]);
     }
 
@@ -199,7 +209,8 @@ class ShopController extends Controller
         if (Auth::getRole() === 'owner'
             && (int) $shop['owner_id'] !== Auth::id()) {
             http_response_code(403);
-            exit('Accès non autorisé');
+            View::render('errors/403', ['title' => 'Accès non autorisé']);
+            exit;
         }
 
         return $shop;

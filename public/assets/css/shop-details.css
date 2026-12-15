@@ -531,3 +531,15 @@ body.dark .shop-reviews > form button[type="submit"]:hover {
   border-color: var(--color-abyssal-blue);
   color: var(--color-sweet-cream);
 }
+
+/* Messages de publication des avis */
+.shop-reviews__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.shop-reviews__message {
+  margin: 0;
+}

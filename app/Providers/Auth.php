@@ -66,7 +66,8 @@ class Auth
             return true;
         } else {
             http_response_code(403);
-            exit('Accès non autorisé');
+            View::render('errors/403', ['title' => 'Accès non autorisé']);
+            exit;
         }
     }
 }

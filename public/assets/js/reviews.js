@@ -13,14 +13,19 @@ function main() {
         event.preventDefault();
 
         const action = new URL("../reviews", link.href);
-        const form = createReviewForm(action.href);
+        const message = document.createElement("p");
+        message.setAttribute("role", "status");
+        message.setAttribute("class", "shop-reviews__message");
+
+        const form = createReviewForm(action.href, message);
 
         form.addEventListener("submit", function (event) {
             event.preventDefault();
-            submitReview(form);
+            submitReview(form, message);
         });
 
         link.replaceWith(form);
+
     });
 }
 
@@ -97,9 +102,10 @@ function createTextField() {
 /**
  * Construit le formulaire d'ajout d'un avis.
  * @param {string} action Adresse de destination du formulaire.
+ * @param {HTMLElement} message Message de publication.
  * @returns {HTMLFormElement} Le formulaire créé.
  */
-function createReviewForm(action) {
+function createReviewForm(action, message) {
     const form = document.createElement("form");
     form.method = "post";
     form.action = action;
@@ -108,10 +114,12 @@ function createReviewForm(action) {
     button.type = "submit";
     button.textContent = "Publier l'avis";
 
-    const message = document.createElement("p");
-    message.setAttribute("role", "status");
+    const actions = document.createElement("div");
+    actions.setAttribute("class", "shop-reviews__actions");
 
-    form.append(createRatingField(), createTextField(), button, message);
+    actions.append(button, message);
+
+    form.append(createRatingField(), createTextField(), actions);
 
     return form;
 }
@@ -119,8 +127,7 @@ function createReviewForm(action) {
 /**
  * Envoie les champs de l'avis au serveur.
  * @param {HTMLFormElement} form Formulaire à envoyer.
- * @throws {Error} Si la requête échoue.
- * @returns {Promise<Response>} La réponse du serveur.
+ * @returns {Promise<Object>} Les données retournées par le serveur.
  */
 async function sendReviewRequest(form) {
     const rating = form.elements.namedItem("rating").value;
@@ -129,6 +136,7 @@ async function sendReviewRequest(form) {
     const body = new URLSearchParams();
     body.append("rating", rating);
     body.append("text", text);
+    body.append("format", "json");
 
     let response;
 
@@ -141,34 +149,105 @@ async function sendReviewRequest(form) {
             body: body.toString(),
         });
     } catch {
-        throw new Error("L'avis n'a pas été enregistré.");
-    }
-    
-    // Évite de confirmer un avis si le serveur renvoie une erreur ou redirige vers une autre page, comme la connexion.
-    if (!response.ok) {
-        throw new Error("L'avis n'a pas été enregistré.");
+        throw new Error("Impossible de joindre le serveur.");
     }
 
-    const detailsAddress = new URL(window.location.href);
-    const responseAddress = new URL(response.url);
-
-    if (!response.redirected
-        || responseAddress.origin !== detailsAddress.origin
-        || responseAddress.pathname !== detailsAddress.pathname) {
+    // Vérifie que la requête n'a pas été redirigée.
+    if (response.redirected) {
         throw new Error("Publication non confirmée. Vérifiez votre connexion.");
     }
 
-    return response;
+    let data;
+
+    try {
+        data = await response.json();
+    } catch {
+        throw new Error("La réponse du serveur est invalide.");
+    }
+
+    // Récupère les messages d'erreur retournés par PHP.
+    if (!response.ok) {
+        const errors = data.errors ?? {};
+
+        throw new Error(
+            errors.general ||
+            errors.rating ||
+            errors.text ||
+            "Impossible de publier l'avis."
+        );
+    }
+
+    return data;
+}
+
+/**
+ * Crée un élément de la liste des avis.
+ * @param {Object} review Les données de l'avis.
+ * @returns {HTMLLIElement} L'élément créé.
+ */
+function createReviewItem(review) {
+    const item = document.createElement("li");
+    item.setAttribute("class", "shop-reviews__item");
+
+    const header = document.createElement("header");
+    header.setAttribute("class", "shop-reviews__header");
+
+    const author = document.createElement("p");
+    author.setAttribute("class", "shop-reviews__author");
+    author.textContent = review.first_name + " " + review.last_name;
+
+    const rating = document.createElement("p");
+    rating.setAttribute("class", "shop-reviews__rating");
+    rating.textContent = review.rating + "/5";
+
+    const date = document.createElement("time");
+    date.setAttribute("class", "shop-reviews__date");
+    date.setAttribute("datetime", review.date_iso);
+    date.textContent = review.date_formatted;
+
+    const text = document.createElement("p");
+    text.setAttribute("class", "shop-reviews__text");
+    text.textContent = review.comment;
+
+    header.append(author, rating, date);
+    item.append(header, text);
+
+    return item;
+}
+
+/**
+ * Actualise la liste des avis et la note moyenne.
+ * @param {Object} data Les données retournées par le serveur.
+ * @param {HTMLElement} message Le message de confirmation.
+ * @returns {void}
+ */
+function renderReviews(data, message) {
+    const section = document.querySelector(".shop-reviews");
+    const title = section.querySelector(".shop-reviews__title");
+
+    const summary = document.createElement("p");
+    summary.setAttribute("class", "shop-reviews__summary");
+    summary.textContent = "Note moyenne : " + data.average_rating + "/5";
+
+    const list = document.createElement("ul");
+    list.setAttribute("class", "shop-reviews__list");
+
+    for (const review of data.reviews) {
+        list.append(createReviewItem(review));
+    }
+
+    // Actualise la section sans recharger la page.
+    section.replaceChildren(title, summary, list, message);
 }
 
 /**
  * Gère la soumission du formulaire.
  * @param {HTMLFormElement} form Formulaire de l'avis.
+ * @param {HTMLElement} message Message de publication.
  * @returns {Promise<void>}
  */
-async function submitReview(form) {
+async function submitReview(form, message) {
     const button = form.querySelector('button[type="submit"]');
-    const message = form.querySelector('[role="status"]');
 
     if (button.disabled) {
         return;
@@ -176,13 +255,20 @@ async function submitReview(form) {
 
     button.disabled = true;
     message.textContent = "";
+    message.setAttribute("class", "shop-reviews__message");
 
     try {
-        await sendReviewRequest(form);
+        const data = await sendReviewRequest(form);
 
         message.textContent = "Votre avis a été publié.";
-        form.replaceWith(message);
+
+        renderReviews(data, message);
     } catch (error) {
+        message.setAttribute(
+            "class",
+            "shop-reviews__message shop-reviews__error"
+        );
+
         message.textContent = error.message;
         button.disabled = false;
     }
