@@ -14,7 +14,11 @@ class CityApiController extends Controller
         );
 
         if ($provinceId === false) {
-            $this->json(['error' => 'Province invalide.'], 400);
+            $this->json([
+                'errors' => [
+                    'province_id' => 'Province invalide.',
+                ],
+            ], 400);
             return;
         }
 
