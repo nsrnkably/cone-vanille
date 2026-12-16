@@ -156,6 +156,9 @@ class ShopController extends Controller
             return;
         }
 
+        // Supprime les fichiers des images retirées.
+        ShopImage::deleteUnusedFiles(array_column($shop['images'], 'image_url'), $data['images']);
+
         // Redirige vers la fiche de la crèmerie modifiée.
         $this->redirect('/shops/' . $id);
     }
@@ -164,11 +167,14 @@ class ShopController extends Controller
     public function delete(int $id): void
     {
         // Vérifie que l'utilisateur est autorisé à gérer la crèmerie.
-        $this->findManageableShop($id);
+        $shop = $this->findManageableShop($id);
 
         // Supprime la crèmerie de la base de données.
         try {
             Shop::deleteShop($id);
+
+            // Supprime les fichiers des images de la crèmerie.
+            ShopImage::deleteUnusedFiles(array_column($shop['images'], 'image_url'), []);
 
             // Enregistre le message de confirmation.
             $_SESSION['flash'] = [
@@ -327,13 +333,12 @@ class ShopController extends Controller
             $data['category_ids'] = array_unique($data['category_ids']);
         }
 
-        // Nettoie et valide les URL des images.
-        $data['images'] = ShopImage::cleanUrls($_POST['images'] ?? []);
+        // Combine les URL et les fichiers, puis valide les images.
+        $imageResult = ShopImage::fromRequest($_POST['images'] ?? [], $_FILES['image_files'] ?? []);
+        $data['images'] = $imageResult['images'];
 
-        $imageError = ShopImage::validateUrls($data['images']);
-
-        if ($imageError !== null) {
-            $errors['images'] = $imageError;
+        if ($imageResult['error'] !== null) {
+            $errors['images'] = $imageResult['error'];
         }
 
         return [$data, $errors];
