@@ -33,6 +33,13 @@ class Shop extends CRUD
             $params['owner_id'] = $filters['owner_id'];
         }
 
+        // Filtre les crèmeries favorites d'un client (page Mes favoris).
+        if (isset($filters['favorite_user_id'])) {
+            $sql .= " AND EXISTS (SELECT 1 FROM favorite f
+                                  WHERE f.shop_id = s.id AND f.user_id = :favorite_user_id)";
+            $params['favorite_user_id'] = $filters['favorite_user_id'];
+        }
+
         if (!empty($filters['q'])) {
             $sql .= " AND s.name LIKE :q";
             $params['q'] = '%' . $filters['q'] . '%';

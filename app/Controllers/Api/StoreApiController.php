@@ -15,13 +15,18 @@ class StoreApiController extends Controller
 
         try {
             $shops = Shop::search($filters);
+
+            // Favoris du client connecté (null pour les visiteurs, propriétaires et admin).
+            $favoriteIds = Auth::getRole() === 'client'
+                ? Favorite::shopIdsForUser(Auth::id())
+                : null;
         } catch (PDOException $e) {
-            $this->json(['error' => 'Impossible de charger les crèmeries.'], 500);
+            $this->json(['errors' => ['general' => 'Impossible de charger les crèmeries.']], 500);
             return;
         }
 
         $this->json([
-            'shops' => array_map(fn(array $shop) => $this->formatShop($shop), $shops),
+            'shops' => array_map(fn(array $shop) => $this->formatShop($shop, $favoriteIds), $shops),
         ]);
     }
 
@@ -31,6 +36,10 @@ class StoreApiController extends Controller
     private function readFilters(array $query): array
     {
         $q = is_string($query['q'] ?? null) ? trim($query['q']) : '';
+
+        $provinceId = filter_var($query['province_id'] ?? '', FILTER_VALIDATE_INT, [
+            'options' => ['min_range' => 1],
+        ]);
 
         $cityId = filter_var($query['city_id'] ?? '', FILTER_VALIDATE_INT, [
             'options' => ['min_range' => 1],
@@ -50,6 +59,7 @@ class StoreApiController extends Controller
 
         return [
             'q'          => $q,
+            'province_id' => $provinceId === false ? null : $provinceId,
             'city_id'    => $cityId === false ? null : $cityId,
             'categories' => $categories,
             'sort'       => $sort,
@@ -59,7 +69,7 @@ class StoreApiController extends Controller
     /**
      * Met une crèmerie dans le format attendu par live-search.js.
      */
-    private function formatShop(array $shop): array
+    private function formatShop(array $shop, ?array $favoriteIds): array
     {
         return [
             'id'          => (int) $shop['id'],
@@ -76,6 +86,7 @@ class StoreApiController extends Controller
             ],
             'average_rating' => $shop['average_rating'] === null ? null : (float) $shop['average_rating'],
             'categories'     => $shop['categories'] ? explode(', ', $shop['categories']) : [],
+            'is_favorite'    => $favoriteIds === null ? null : in_array((int) $shop['id'], $favoriteIds, true),
         ];
     }
 }

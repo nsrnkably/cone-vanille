@@ -207,6 +207,31 @@ class LiveSearch extends HTMLElement {
 	}
 
 	/**
+	 * Crée le bouton des favoris d'une crèmerie, seulement pour un client connecté.
+	 * @param {Object} shop - La crèmerie reçue de l'API.
+	 * @returns {HTMLElement|null} Le bouton, ou null si l'utilisateur n'est pas un client.
+	 */
+	createFavoriteButton(shop) {
+		if (typeof shop.is_favorite !== "boolean") {
+			return null;
+		}
+
+		const toggle = document.createElement("favorite-toggle");
+		const form = document.createElement("form");
+		const button = document.createElement("button");
+
+		form.method = "post";
+		form.action = this.detailPath + shop.id + (shop.is_favorite ? "/favorites/delete" : "/favorites");
+		button.type = "submit";
+		button.textContent = shop.is_favorite ? "Retirer des favoris" : "Ajouter aux favoris";
+
+		form.append(button);
+		toggle.append(form);
+
+		return toggle;
+	}
+
+	/**
 	 * Crée l'élément de liste d'une crèmerie, avec toutes ses informations.
 	 * @param {Object} shop - La crèmerie reçue de l'API.
 	 * @returns {HTMLLIElement} L'élément de liste.
@@ -221,6 +246,7 @@ class LiveSearch extends HTMLElement {
 			this.createShopRating(shop),
 			this.createShopDescription(shop),
 			this.createShopCategories(shop),
+			this.createFavoriteButton(shop),
 		];
 
 		for (const part of parts) {

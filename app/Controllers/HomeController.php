@@ -10,11 +10,22 @@ class HomeController extends Controller
             fn ($id) => $id > 0
         );
 
+        $provinceId = filter_var($_GET['province_id'] ?? null, FILTER_VALIDATE_INT) ?: null;
+        $cityId     = filter_var($_GET['city_id'] ?? null, FILTER_VALIDATE_INT) ?: null;
+
+        // Si une ville est choisie sans province, on retrouve sa province
+        // pour que les deux menus soient correctement réaffichés.
+        if ($cityId && !$provinceId) {
+            $city = (new City)->selectId($cityId);
+            $provinceId = $city ? (int) $city['province_id'] : null;
+        }
+
         $filters = [
-            'q'          => trim($_GET['q'] ?? ''),
-            'city_id'    => filter_var($_GET['city_id'] ?? null, FILTER_VALIDATE_INT) ?: null,
-            'categories' => $categories,
-            'sort'       => in_array($_GET['sort'] ?? '', ['name', 'rating', 'newest'], true)
+            'q'           => trim($_GET['q'] ?? ''),
+            'province_id' => $provinceId,
+            'city_id'     => $cityId,
+            'categories'  => $categories,
+            'sort'        => in_array($_GET['sort'] ?? '', ['name', 'rating', 'newest'], true)
                                 ? $_GET['sort'] : 'name',
         ];
 
@@ -23,7 +34,9 @@ class HomeController extends Controller
             'shops'      => Shop::search($filters),
             'filters'    => $filters,
             'categories' => Category::all(),
-            'cities'     => City::withShops(),
+            'provinces'  => Province::all(),
+            'cities'     => City::all(),
+            'favoriteIds' => Auth::getRole() === 'client' ? Favorite::shopIdsForUser(Auth::id()) : [],
         ]);
     }
 }

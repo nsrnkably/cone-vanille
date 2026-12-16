@@ -255,3 +255,50 @@
       inset 0 0 0 6px var(--color-chocolate-brown);
   }
 }
+
+/* Bouton des favoris dans les cartes */
+:is(.shops-page ol, main.layout-container > ol) article > favorite-toggle {
+  display: block;
+  margin: auto 16px 16px; /* poussé en bas de la carte, aligné avec le texte */
+}
+
+/* Sous les catégories, qui sont déjà poussées en bas de la carte. */
+:is(.shops-page ol, main.layout-container > ol) article > ul + favorite-toggle {
+  margin-top: 0;
+}
+
+/* Le bouton et son message sur la même ligne : le bouton ne bouge pas. */
+:is(.shops-page ol, main.layout-container > ol) article > favorite-toggle form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+
+:is(.shops-page ol, main.layout-container > ol) article > favorite-toggle button {
+  flex: 0 0 auto;
+}
+
+/* Message « Crèmerie ajoutée aux favoris. » à droite du bouton */
+:is(.shops-page ol, main.layout-container > ol) article > favorite-toggle p[role="status"] {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--font-size-text-small);
+  line-height: var(--line-height-text-small);
+}
+
+:is(.shops-page ol, main.layout-container > ol) article > favorite-toggle p[role="status"]:empty {
+  display: none;
+}
+
+/* Ordinateurs : même marge que le texte des cartes (20 px). */
+@media (min-width: 1024px) {
+  :is(.shops-page ol, main.layout-container > ol) article > favorite-toggle {
+    margin: auto 20px 20px;
+  }
+
+  :is(.shops-page ol, main.layout-container > ol) article > ul + favorite-toggle {
+    margin-top: 0;
+  }
+}
