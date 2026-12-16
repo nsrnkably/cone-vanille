@@ -60,4 +60,30 @@ class User extends CRUD
             throw $e;
         }
     }
+
+        /**
+     * Met à jour le prénom et le nom, puis le profil client s'il y en a un.
+     * Les deux tables sont modifiées dans une seule transaction, comme à l'inscription.
+     */
+    public static function updateWithProfile(int $userId, array $data, bool $hasProfile): void
+    {
+        $db = self::db();
+        $db->beginTransaction();
+
+        try {
+            (new User)->update([
+                'first_name' => $data['first_name'],
+                'last_name'  => $data['last_name'],
+            ], $userId);
+
+            if ($hasProfile) {
+                CustomerProfile::updateForUser($userId, $data);
+            }
+
+            $db->commit();
+        } catch (Throwable $e) {
+            $db->rollBack();
+            throw $e;
+        }
+    }
 }
