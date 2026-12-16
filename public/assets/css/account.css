@@ -291,7 +291,7 @@ body.dark .account-form__required {
     gap: 12px;
     margin-bottom: 20px;
     padding-bottom: 12px;
-    border-bottom: 1px solid var(--color-glacier-blue);
+    border-bottom: 1px solid var(--color-mint-green);
 }
 
 .order-list__number {
@@ -329,7 +329,10 @@ body.dark .account-card--orders {
     color: var(--color-dark-cream);
 }
 
-body.dark .order-list__item {
+body.dark .order-list__item,
+body.dark .order-list__header,
+body.dark .order-detail__table th,
+body.dark .order-detail__table td {
     border-color: var(--color-glacier-blue);
 }
 
@@ -396,7 +399,7 @@ body.dark .order-list__item {
 .order-detail__table th,
 .order-detail__table td {
     padding: 16px 12px;
-    border-bottom: 1px solid var(--color-glacier-blue);
+    border-bottom: 1px solid var(--color-mint-green);
     text-align: left;
 }
 

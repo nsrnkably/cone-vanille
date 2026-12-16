@@ -26,7 +26,9 @@
                             <?= e($order['order_number']) ?>
                         </h2>
 
-                        <p class="order-list__status">
+                        <p class="order-list__status <?= $order['status'] === 'paid'
+                            ? 'order-detail__status--paid'
+                            : 'order-detail__status--cancelled' ?>">
                             <?= $order['status'] === 'paid' ? 'Payée' : 'Annulée' ?>
                         </p>
 
@@ -50,7 +52,7 @@
                             </p>
 
                             <p class="order-list__total">
-                                <?= e($order['total_amount'] ?? '0.00') ?> $
+                                <?= e(number_format((float) ($order['total_amount'] ?? 0), 2, ',', ' ')) ?> $
                             </p>
                         </div>
 

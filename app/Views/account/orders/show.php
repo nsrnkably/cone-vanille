@@ -49,8 +49,8 @@
                         <tr>
                             <td><?= e($item['product_name']) ?></td>
                             <td><?= e($item['quantity']) ?></td>
-                            <td><?= e($item['unit_price']) ?> $</td>
-                            <td><?= e($item['subtotal']) ?> $</td>
+                            <td><?= e(number_format((float) $item['unit_price'], 2, ',', ' ')) ?> $</td>
+                            <td><?= e(number_format((float) $item['subtotal'], 2, ',', ' ')) ?> $</td>
                         </tr>
 
                     <?php endforeach; ?>
@@ -68,7 +68,7 @@
         <p>Montant total</p>
 
         <p class="order-list__total">
-            <?= e($order['total_amount'] ?? '0.00') ?> $
+            <?= e(number_format((float) ($order['total_amount'] ?? 0), 2, ',', ' ')) ?> $
         </p>
 
     </div>
