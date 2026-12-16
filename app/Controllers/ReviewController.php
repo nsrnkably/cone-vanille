@@ -31,6 +31,7 @@ class ReviewController extends Controller
             'showReviewForm'  => true,
             'errors'          => $reviewForm['errors'] ?? [],
             'old'             => $reviewForm['old'] ?? [],
+            'isFavorite' => Auth::getRole() === 'client' && Favorite::exists(Auth::id(), $id),
         ]);
     }
 

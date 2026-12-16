@@ -2,10 +2,12 @@
 /** @var array $shop */
 /** @var array $reviews */
 /** @var bool $canReview */
+/** @var bool $isFavorite */
 
 // Charge le script de publication des avis.
 $scripts = [
     '/assets/js/reviews.js',
+    '/assets/js/components/favorite-toggle.js',
 ];
 
 // Vérifie si l'utilisateur peut modifier la crèmerie.
@@ -28,6 +30,8 @@ $canEdit = Auth::getRole() === 'admin'
                 Modifier la crèmerie
             </a>
         <?php endif; ?>
+
+        <?php require __DIR__ . '/../partials/favorite_button.php'; ?>
 
     </header>
 

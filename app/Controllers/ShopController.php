@@ -27,6 +27,7 @@ class ShopController extends Controller
             'shop'    => $shop,
             'reviews' => $reviews,
             'canReview' => $canReview,
+            'isFavorite' => Auth::getRole() === 'client' && Favorite::exists(Auth::id(), $id),
         ]);
     }
 

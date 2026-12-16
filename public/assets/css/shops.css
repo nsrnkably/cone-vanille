@@ -133,6 +133,27 @@
     cursor: pointer;
   }
 
+  /* Province et ville sur la même ligne */
+  .shops-search > div.shops-search__location {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 16px;
+  }
+
+  .shops-search__location > div {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  /* Message de cities.js : ne prend pas de place quand il est vide. */
+  .shops-search__location p[role="status"] {
+    margin: 0;
+  }
+
+  .shops-search__location p[role="status"]:empty {
+    display: none;
+  }
+
   .shops-search > fieldset {
     display: grid;
     grid-column: 1 / 7;
@@ -337,6 +358,10 @@
 @media (min-width: 480px) and (max-width: 1023px) {
   .shops-search > fieldset {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shops-search > div.shops-search__location {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
