@@ -130,8 +130,12 @@ class FavoriteToggle extends HTMLElement {
         try {
             await this.sendFavoriteRequest();
 
-            this.message.textContent =
-                this.updateFavoriteForm(wasFavorite);
+            this.message.textContent = this.updateFavoriteForm(wasFavorite);
+            // Prévient la page que le favori a changé (utilisé par la page « Mes favoris »).
+            this.dispatchEvent(new CustomEvent("favorite-change", {
+                bubbles: true,
+                detail: { favorite: !wasFavorite },
+            }));
         } catch (error) {
             console.error(error);
 

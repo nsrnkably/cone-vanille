@@ -13,7 +13,10 @@ class FavoriteController extends Controller
             'title'       => 'Mes favoris',
             'shops'       => $shops,
             'favoriteIds' => array_map(fn(array $shop) => (int) $shop['id'], $shops),
-            'scripts'     => ['/assets/js/components/favorite-toggle.js'],
+            'scripts'     => [
+                '/assets/js/components/favorite-toggle.js',
+                '/assets/js/favorites-page.js',
+            ],
         ]);
     }
 

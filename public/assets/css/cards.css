@@ -267,16 +267,25 @@
   margin-top: 0;
 }
 
+/* Le bouton et son message sur la même ligne : le bouton ne bouge pas. */
 :is(.shops-page ol, main.layout-container > ol) article > favorite-toggle form {
-  display: grid;
-  gap: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
   margin: 0;
 }
 
-/* Message « Crèmerie ajoutée aux favoris. » sous le bouton */
+:is(.shops-page ol, main.layout-container > ol) article > favorite-toggle button {
+  flex: 0 0 auto;
+}
+
+/* Message « Crèmerie ajoutée aux favoris. » à droite du bouton */
 :is(.shops-page ol, main.layout-container > ol) article > favorite-toggle p[role="status"] {
+  flex: 1 1 0;
+  min-width: 0;
   margin: 0;
   font-size: var(--font-size-text-small);
+  line-height: var(--line-height-text-small);
 }
 
 :is(.shops-page ol, main.layout-container > ol) article > favorite-toggle p[role="status"]:empty {

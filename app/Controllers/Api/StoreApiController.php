@@ -37,6 +37,10 @@ class StoreApiController extends Controller
     {
         $q = is_string($query['q'] ?? null) ? trim($query['q']) : '';
 
+        $provinceId = filter_var($query['province_id'] ?? '', FILTER_VALIDATE_INT, [
+            'options' => ['min_range' => 1],
+        ]);
+
         $cityId = filter_var($query['city_id'] ?? '', FILTER_VALIDATE_INT, [
             'options' => ['min_range' => 1],
         ]);
@@ -55,6 +59,7 @@ class StoreApiController extends Controller
 
         return [
             'q'          => $q,
+            'province_id' => $provinceId === false ? null : $provinceId,
             'city_id'    => $cityId === false ? null : $cityId,
             'categories' => $categories,
             'sort'       => $sort,
