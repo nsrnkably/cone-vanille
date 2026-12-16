@@ -46,18 +46,18 @@
 
 .account-card__actions {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 16px;
     margin-top: 16px;
 }
 
 .account-card__button {
     display: inline-flex;
+    flex: 1 1 0;
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    width: calc((100% - 16px) / 2);
-    min-width: var(--account-button-width);
+    min-width: 0;
     min-height: 48px;
     padding: 0 16px;
     border: 1px solid transparent;
@@ -65,6 +65,7 @@
     font-family: inherit;
     font-size: 0.85rem;
     font-weight: 600;
+    text-align: center;
     text-decoration: none;
     cursor: pointer;
 }
@@ -149,12 +150,36 @@
     outline-offset: 2px;
 }
 
+/* Messages d'erreur du formulaire du profil (mêmes couleurs que les autres formulaires) */
+.account-form__error {
+  margin: 0;
+  color: var(--color-dark-cherry);
+}
+
+/* Valeur non renseignée dans le profil */
+.account-card__empty {
+  font-style: italic;
+  opacity: 0.7;
+}
+
+/* Étoile des champs obligatoires, sur la même ligne que le libellé */
+.account-form__required {
+    display: inline;
+    margin-left: 2px;
+    color: var(--color-dark-cherry);
+    font-weight: 700;
+}
+
+/* Paragraphes en haut du formulaire (courriel, champs obligatoires) : sans grande marge */
+.account-card__form > .account-card__text {
+    margin: 0;
+}
+
 /* Mode sombre */
 
 body.dark .account-card {
     background-color: color-mix(in srgb, var(--color-chocolate-background) 95%, white);
     border: 1px solid var(--color-glacier-blue);
-
 }
 
 body.dark .account-card__button--primary {
@@ -209,6 +234,14 @@ body.dark .account-card__form input:focus-visible,
 body.dark .account-form__toggle:focus-visible,
 body.dark .account-card__button:focus-visible {
     outline-color: var(--color-glacier-blue);
+}
+
+body.dark .account-form__error {
+  color: var(--color-strawberry-red);
+}
+
+body.dark .account-form__required {
+    color: var(--color-strawberry-red);
 }
 
 /* Desktop : carte centrée sur 6 colonnes de la grille */
