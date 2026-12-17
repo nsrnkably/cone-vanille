@@ -113,13 +113,29 @@ Retourne les crèmeries correspondant aux filtres de recherche.
 | `province_id` | Identifiant de la province |
 | `city_id` | Identifiant de la ville |
 | `categories[]` | Identifiants des catégories |
-| `sort` | Tri : `name`, `rating` ou `newest` |
+| `sort` | Tri : `name`, `rating`, `newest` ou `proximity` |
+| `latitude` | Latitude de l'utilisateur, entre -90 et 90 degrés |
+| `longitude` | Longitude de l'utilisateur, entre -180 et 180 degrés |
 
 Le tri par défaut est `name`.
 
-### Exemple de requête
+Le tri `proximity` nécessite une latitude et une longitude valides.
+Les crèmeries sont alors classées de la plus proche à la plus éloignée.
+Les crèmeries sans coordonnées géographiques sont placées à la fin
+des résultats.
+
+Si les coordonnées de l'utilisateur sont absentes ou invalides,
+le tri par nom est appliqué.
+
+### Exemples de requêtes
+
+Recherche par nom :
 
 `GET /api/stores?q=Chaeban+Ice+Cream`
+
+Tri par proximité :
+
+`GET /api/stores?sort=proximity&latitude=45.546778&longitude=-73.575704`
 
 ### Réponse HTTP 200
 
@@ -272,3 +288,38 @@ Les erreurs générales utilisent la clé `general`.
 
 Les codes HTTP permettent de distinguer les réponses réussies
 des erreurs de requête ou du serveur.
+
+## 6. API externe de géocodage
+
+Le géocodage permet d'obtenir automatiquement les coordonnées
+géographiques d'une crèmerie à partir de son adresse.
+
+**Service utilisé :** API de géolocalisation du gouvernement du Canada.
+
+**URL :** `https://geolocator.api.geo.ca/`
+
+### Paramètres de la requête
+
+| Paramètre | Description |
+|---|---|
+| `q` | Adresse, ville et code de la province |
+| `lang` | Langue de la réponse (`fr`) |
+| `keys` | Type de recherche (`locate`) |
+
+### Fonctionnement
+
+- Lors de la création d'une crèmerie, les coordonnées sont calculées
+  automatiquement.
+- Si l'adresse, la ville ou le code postal change, les coordonnées
+  sont recalculées.
+- Si l'adresse, la ville et le code postal restent inchangés, les coordonnées sont conservées.
+- Si aucune adresse correspondante n'est trouvée ou si le service
+  est indisponible, les coordonnées sont enregistrées à `NULL`.
+
+### Prérequis techniques
+
+- Extensions PHP `curl` et `mbstring` activées.
+- Accès HTTPS au service externe avec des certificats SSL valides.
+- Prise en charge de la fonction SQL `ST_Distance_Sphere` pour le tri par proximité.
+- Pour le tri par proximité dans le navigateur : JavaScript activé,
+  connexion HTTPS et autorisation d'accéder à la position de l'utilisateur.
