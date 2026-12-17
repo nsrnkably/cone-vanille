@@ -212,13 +212,22 @@ class Shop extends CRUD
         try {
             $shop = new Shop();
 
-            $updated = $shop->update([
+            $fields = [
                 'city_id'     => $data['city_id'],
                 'name'        => $data['name'],
                 'description' => $data['description'],
                 'address'     => $data['address'],
                 'postal_code' => $data['postal_code'],
-            ], $id);
+            ];
+
+            // Actualise les coordonnées uniquement si elles ont été recalculées.
+            if (array_key_exists('latitude', $data)
+                && array_key_exists('longitude', $data)) {
+                $fields['latitude'] = $data['latitude'];
+                $fields['longitude'] = $data['longitude'];
+            }
+
+            $updated = $shop->update($fields, $id);
 
             if (!$updated) {
                 throw new RuntimeException(
