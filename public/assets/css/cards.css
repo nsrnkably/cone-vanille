@@ -302,3 +302,28 @@
     margin-top: 0;
   }
 }
+
+/* Bouton des favoris dans les cartes en mode sombre : mêmes couleurs que sur la fiche. */
+body.dark :is(.shops-page ol, main.layout-container > ol) article > favorite-toggle button {
+  border-color: var(--color-glacier-blue);
+  background-color: var(--color-glacier-blue);
+  color: var(--color-chocolate-background);
+}
+
+body.dark :is(.shops-page ol, main.layout-container > ol) article > favorite-toggle button:hover {
+  border-color: var(--color-abyssal-blue);
+  background-color: var(--color-abyssal-blue);
+  color: var(--color-sweet-cream);
+}
+
+/* « Retirer des favoris » en mode sombre */
+body.dark :is(.shops-page ol, main.layout-container > ol) article > favorite-toggle form[action$="/delete"] button {
+  border-color: var(--color-dark-cherry);
+  background-color: var(--color-dark-cherry);
+  color: var(--color-sweet-cream);
+}
+
+body.dark :is(.shops-page ol, main.layout-container > ol) article > favorite-toggle form[action$="/delete"] button:hover {
+  border-color: var(--color-strawberry-red);
+  background-color: var(--color-strawberry-red);
+}
