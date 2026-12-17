@@ -9,7 +9,7 @@ $imageError = $errors['images'] ?? null;
 
     <h1 class="shop-page__title">Ajouter une crèmerie</h1>
 
-    <form class="shop-form" method="post" action="/shops/create" data-validate data-error-class="shop-form__error">
+    <form class="shop-form" method="post" action="/shops/create" enctype="multipart/form-data" data-validate data-error-class="shop-form__error">
         <?php if (isset($errors['general'])): ?>
             <p class="shop-form__error"><?= e($errors['general']) ?></p>
         <?php endif; ?>

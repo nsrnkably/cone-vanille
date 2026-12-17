@@ -461,6 +461,11 @@ body.dark .shop-page__title {
     display: none;
 }
 
+/* Boutons des images (Retirer, Supprimer, Ajouter) : même largeur en bureau. */
+.shop-form__group--images button[type="button"] {
+  min-width: 200px;
+}
+
 /* Présentation des groupes d'images et de catégories. */
 .shop-form__group {
   display: grid;
@@ -470,6 +475,19 @@ body.dark .shop-page__title {
   padding: 0;
   border: 0;
   background-color: transparent;
+}
+
+/* Le bloc des images prend toute la largeur du formulaire. */
+.shop-form > repeatable-fields {
+  display: block;
+  grid-column: 1 / -1;
+}
+
+/* Consigne sous le titre « Images » : plus petite et plus pâle. */
+.shop-form__hint {
+  margin: 0;
+  font-size: var(--font-size-text-normal);
+  opacity: 0.7;
 }
 
 .shop-form__legend {
@@ -608,14 +626,16 @@ body.dark .shop-form:not(.shop-form--edit) .shop-form__control:focus {
 
 /* Mode sombre des boutons d'images */
 body.dark .shop-form__group--images > button[type="button"],
-body.dark .shop-form__group--images .shop-form__field > button[type="button"] {
+body.dark .shop-form__group--images .shop-form__field > button[type="button"],
+body.dark .shop-form__group--images image-preview > button[type="button"] {
   border-color: var(--color-glacier-blue);
   color: var(--color-glacier-blue);
   background-color: transparent;
 }
 
 body.dark .shop-form__group--images > button[type="button"]:hover,
-body.dark .shop-form__group--images .shop-form__field > button[type="button"]:hover {
+body.dark .shop-form__group--images .shop-form__field > button[type="button"]:hover,
+body.dark .shop-form__group--images image-preview > button[type="button"]:hover {
   color: var(--color-chocolate-background);
   background-color: var(--color-glacier-blue);
 }
