@@ -83,6 +83,7 @@ class ShopController extends Controller
 
         // Enregistre la crèmerie dans la base de données.
         try {
+            $data = array_merge($data, $this->geocodeShop($data));
             $shopId = Shop::create($data);
         } catch (Exception $e) {
             error_log($e->getMessage());
@@ -138,6 +139,13 @@ class ShopController extends Controller
 
         // Enregistre les modifications dans la base de données.
         try {
+            // Recalcule les coordonnées si l'adresse de la crèmerie a changé.
+            if ((int) $shop['city_id'] !== (int) $data['city_id']
+                || $shop['address'] !== $data['address']
+                || $shop['postal_code'] !== $data['postal_code']) {
+                $data = array_merge($data, $this->geocodeShop($data));
+            }
+
             Shop::updateShop($id, $data);
         } catch (Exception $e) {
             error_log($e->getMessage());
@@ -234,6 +242,28 @@ class ShopController extends Controller
         ];
 
         $this->render($view, $data);
+    }
+
+    /**
+     * Recherche les coordonnées de l'adresse de la crèmerie.
+     */
+    private function geocodeShop(array $data): array
+    {
+        $city = (new City)->selectId((int) $data['city_id']);
+        $province = (new Province)->selectId((int) $data['province_id']);
+
+        if (!$city || !$province) {
+            return ['latitude' => null, 'longitude' => null];
+        }
+
+        $coordinates = Geocoder::coordinates(
+            $data['address'],
+            $city['name'],
+            $province['name'],
+            $province['code']
+        );
+
+        return $coordinates;
     }
 
     /** Récupère et valide les données du formulaire de crèmerie. */

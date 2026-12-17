@@ -11,21 +11,50 @@ class Shop extends CRUD
      */
     public static function search(array $filters = []): array
     {
+        $params = [];
+        $sort = $filters['sort'] ?? 'name';
+        $distanceSql = '';
+
+        // Calcule la distance pour le tri par proximité.
+        if ($sort === 'proximity') {
+            if (isset($filters['latitude'], $filters['longitude'])) {
+                $distanceSql = ",
+                    CASE
+                        WHEN s.latitude BETWEEN -90 AND 90
+                            AND s.longitude BETWEEN -180 AND 180
+                        THEN ST_Distance_Sphere(
+                            POINT(
+                                CASE WHEN s.longitude = -180 THEN 180 ELSE s.longitude END,
+                                s.latitude
+                            ),
+                            POINT(:longitude, :latitude)
+                        ) / 1000
+                        ELSE NULL
+                    END AS distance_km";
+
+                $params['latitude'] = $filters['latitude'];
+                $params['longitude'] = $filters['longitude'] == -180
+                    ? 180 : $filters['longitude'];
+            } else {
+                $sort = 'name';
+            }
+        }
+
         $sql = "SELECT s.id, s.name, s.description, s.address, s.postal_code, s.created_at,
-                       c.name AS city, p.name AS province,
-                       (SELECT si.image_url FROM shop_image si
+                    c.name AS city, p.name AS province,
+                    (SELECT si.image_url FROM shop_image si
                         WHERE si.shop_id = s.id ORDER BY si.position LIMIT 1) AS image_url,
-                       (SELECT ROUND(AVG(r.rating), 1) FROM review r
+                    (SELECT ROUND(AVG(r.rating), 1) FROM review r
                         WHERE r.shop_id = s.id) AS average_rating,
-                       (SELECT GROUP_CONCAT(cat.name ORDER BY cat.name SEPARATOR ', ')
+                    (SELECT GROUP_CONCAT(cat.name ORDER BY cat.name SEPARATOR ', ')
                         FROM shop_has_category shc
                         JOIN category cat ON cat.id = shc.category_id
                         WHERE shc.shop_id = s.id) AS categories
+                    $distanceSql
                 FROM shop s
                 JOIN city c     ON c.id = s.city_id
                 JOIN province p ON p.id = c.province_id
                 WHERE 1 = 1";
-        $params = [];
 
         // Filtre les crèmeries selon leur propriétaire.
         if (isset($filters['owner_id'])) {
@@ -36,7 +65,7 @@ class Shop extends CRUD
         // Filtre les crèmeries favorites d'un client (page Mes favoris).
         if (isset($filters['favorite_user_id'])) {
             $sql .= " AND EXISTS (SELECT 1 FROM favorite f
-                                  WHERE f.shop_id = s.id AND f.user_id = :favorite_user_id)";
+                                WHERE f.shop_id = s.id AND f.user_id = :favorite_user_id)";
             $params['favorite_user_id'] = $filters['favorite_user_id'];
         }
 
@@ -44,36 +73,44 @@ class Shop extends CRUD
             $sql .= " AND s.name LIKE :q";
             $params['q'] = '%' . $filters['q'] . '%';
         }
+
         if (!empty($filters['province_id'])) {
             $sql .= " AND c.province_id = :province_id";
             $params['province_id'] = $filters['province_id'];
         }
+
         if (!empty($filters['city_id'])) {
             $sql .= " AND s.city_id = :city_id";
             $params['city_id'] = $filters['city_id'];
         }
+
         if (!empty($filters['categories'])) {
             // Un paramètre par catégorie cochée : :cat0, :cat1, ...
             $placeholders = [];
+
             foreach (array_values($filters['categories']) as $i => $categoryId) {
                 $placeholders[] = ":cat$i";
                 $params["cat$i"] = $categoryId;
             }
+
             $sql .= " AND EXISTS (SELECT 1 FROM shop_has_category shc
-                                  WHERE shc.shop_id = s.id
-                                  AND shc.category_id IN (" . implode(', ', $placeholders) . "))";
+                                WHERE shc.shop_id = s.id
+                                AND shc.category_id IN (" . implode(', ', $placeholders) . "))";
         }
 
-        // Tri : seulement des valeurs prévues, jamais du texte reçu tel quel
+        // Tri : seulement des valeurs prévues, jamais du texte reçu tel quel.
         $orders = [
-            'name'   => 's.name ASC',
-            'rating' => 'average_rating IS NULL, average_rating DESC, s.name ASC',
-            'newest' => 's.created_at DESC',
+            'name'      => 's.name ASC',
+            'rating'    => 'average_rating IS NULL, average_rating DESC, s.name ASC',
+            'newest'    => 's.created_at DESC',
+            'proximity' => 'distance_km IS NULL, distance_km ASC, s.name ASC, s.id ASC',
         ];
-        $sql .= ' ORDER BY ' . ($orders[$filters['sort'] ?? 'name'] ?? $orders['name']);
+
+        $sql .= ' ORDER BY ' . ($orders[$sort] ?? $orders['name']);
 
         $stmt = self::db()->prepare($sql);
         $stmt->execute($params);
+
         return $stmt->fetchAll();
     }
 
@@ -175,13 +212,22 @@ class Shop extends CRUD
         try {
             $shop = new Shop();
 
-            $updated = $shop->update([
+            $fields = [
                 'city_id'     => $data['city_id'],
                 'name'        => $data['name'],
                 'description' => $data['description'],
                 'address'     => $data['address'],
                 'postal_code' => $data['postal_code'],
-            ], $id);
+            ];
+
+            // Actualise les coordonnées uniquement si elles ont été recalculées.
+            if (array_key_exists('latitude', $data)
+                && array_key_exists('longitude', $data)) {
+                $fields['latitude'] = $data['latitude'];
+                $fields['longitude'] = $data['longitude'];
+            }
+
+            $updated = $shop->update($fields, $id);
 
             if (!$updated) {
                 throw new RuntimeException(

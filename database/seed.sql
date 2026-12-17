@@ -467,6 +467,24 @@ VALUES
     (15, 6, 51, 'Truckin'' Roll', 'Commerce saisonnier de Charlottetown spécialisé dans la crème glacée roulée préparée sur commande, avec des options végétaliennes.', '20 Church Street', 'C1A 0A0', '2026-04-15 10:00:00'),
     (16, 7, 353, 'Sweet Rock Ice Cream', 'Crèmerie de St. John''s préparant des glaces artisanales inspirées de Terre-Neuve avec des ingrédients locaux lorsque possible.', '174 Water Street', 'A1C 0A0', '2026-04-16 10:00:00');
 
+-- Coordonnées géographiques des crèmeries de démonstration.
+UPDATE shop SET latitude = 45.546778, longitude = -73.575704 WHERE id = 1;
+UPDATE shop SET latitude = 45.523662, longitude = -73.582256 WHERE id = 2;
+UPDATE shop SET latitude = 45.556131, longitude = -73.541993 WHERE id = 3;
+UPDATE shop SET latitude = 45.521519, longitude = -73.585090 WHERE id = 4;
+UPDATE shop SET latitude = 49.249354, longitude = -123.089885 WHERE id = 5;
+UPDATE shop SET latitude = 51.042720, longitude = -114.054050 WHERE id = 6;
+UPDATE shop SET latitude = 53.512302, longitude = -113.475587 WHERE id = 7;
+UPDATE shop SET latitude = 50.406000, longitude = -104.622000 WHERE id = 8;
+UPDATE shop SET latitude = 49.872884, longitude = -97.140670 WHERE id = 9;
+UPDATE shop SET latitude = 43.662519, longitude = -79.444640 WHERE id = 10;
+UPDATE shop SET latitude = 45.402046, longitude = -75.726591 WHERE id = 11;
+UPDATE shop SET latitude = 46.810851, longitude = -71.218590 WHERE id = 12;
+UPDATE shop SET latitude = 46.092380, longitude = -64.777093 WHERE id = 13;
+UPDATE shop SET latitude = 44.651067, longitude = -63.585761 WHERE id = 14;
+UPDATE shop SET latitude = 46.235708, longitude = -63.125340 WHERE id = 15;
+UPDATE shop SET latitude = 47.564948, longitude = -52.706461 WHERE id = 16;
+
 -- Libellés
 INSERT INTO category (id, name)
 VALUES

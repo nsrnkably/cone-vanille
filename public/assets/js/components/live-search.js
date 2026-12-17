@@ -388,6 +388,12 @@ class LiveSearch extends HTMLElement {
 	 * @returns {void}
 	 */
 	handlePositionSuccess(position) {
+		const sortSelect = this.form.elements.namedItem(SORT_FIELD_NAME);
+
+		if (!sortSelect || sortSelect.value !== PROXIMITY_SORT_VALUE) {
+			return;
+		}
+
 		this.setHiddenField("latitude", position.coords.latitude);
 		this.setHiddenField("longitude", position.coords.longitude);
 		this.search();
@@ -398,7 +404,18 @@ class LiveSearch extends HTMLElement {
 	 * @returns {void}
 	 */
 	handlePositionError() {
-		alert("Impossible d'obtenir votre position. Veuillez réessayer ou choisir un autre tri.");
+		const sortSelect = this.form.elements.namedItem(SORT_FIELD_NAME);
+
+		if (!sortSelect || sortSelect.value !== PROXIMITY_SORT_VALUE) {
+			return;
+		}
+
+		this.removeCoordinates();
+		sortSelect.value = "name";
+
+		alert("Impossible d'obtenir votre position. Le tri par nom sera appliqué.");
+
+		this.search();
 	}
 
 	/**
@@ -451,6 +468,15 @@ class LiveSearch extends HTMLElement {
 		url.search = "";
 		this.addFormFieldsToUrl(url);
 
+		// Ne conserve pas les coordonnées dans l'adresse de la page.
+		url.searchParams.delete("latitude");
+		url.searchParams.delete("longitude");
+
+		// Le tri par proximité nécessite une nouvelle géolocalisation.
+		if (url.searchParams.get(SORT_FIELD_NAME) === PROXIMITY_SORT_VALUE) {
+			url.searchParams.delete(SORT_FIELD_NAME);
+		}
+
 		if (url.href !== window.location.href) {
 			history.pushState(null, "", url);
 		}
@@ -482,15 +508,8 @@ class LiveSearch extends HTMLElement {
 			}
 		}
 
-		for (const name of ["latitude", "longitude"]) {
-			const value = params.get(name);
-
-			if (value === null) {
-				this.removeHiddenField(name);
-			} else {
-				this.setHiddenField(name, value);
-			}
-		}
+		// Ne récupère pas les coordonnées depuis l'adresse de la page.
+		this.removeCoordinates();
 	}
 
 	/**
