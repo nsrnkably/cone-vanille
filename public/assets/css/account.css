@@ -152,14 +152,14 @@
 
 /* Messages d'erreur du formulaire du profil (mêmes couleurs que les autres formulaires) */
 .account-form__error {
-  margin: 0;
-  color: var(--color-dark-cherry);
+   margin: 0;
+   color: var(--color-dark-cherry);
 }
 
 /* Valeur non renseignée dans le profil */
 .account-card__empty {
-  font-style: italic;
-  opacity: 0.7;
+   font-style: italic;
+   opacity: 0.7;
 }
 
 /* Étoile des champs obligatoires, sur la même ligne que le libellé */
@@ -237,7 +237,7 @@ body.dark .account-card__button:focus-visible {
 }
 
 body.dark .account-form__error {
-  color: var(--color-strawberry-red);
+    color: var(--color-strawberry-red);
 }
 
 body.dark .account-form__required {
