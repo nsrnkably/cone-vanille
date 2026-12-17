@@ -2,7 +2,7 @@
 
 class StoreApiController extends Controller
 {
-    private const SORTS = ['name', 'rating', 'newest'];
+    private const SORTS = ['name', 'rating', 'newest', 'proximity'];
     private const DEFAULT_IMAGE = '/assets/img/logo-cone-cremerie-final.svg';
 
     /**
@@ -57,12 +57,32 @@ class StoreApiController extends Controller
             $sort = 'name';
         }
 
+        // Valide les coordonnées pour le tri par proximité.
+        $latitude = filter_var(
+            $query['latitude'] ?? '',
+            FILTER_VALIDATE_FLOAT
+        );
+
+        $longitude = filter_var(
+            $query['longitude'] ?? '',
+            FILTER_VALIDATE_FLOAT
+        );
+
+        if ($sort === 'proximity') {
+            if ($latitude === false || $latitude < -90 || $latitude > 90
+                || $longitude === false || $longitude < -180 || $longitude > 180) {
+                $sort = 'name';
+            }
+        }
+
         return [
-            'q'          => $q,
+            'q'           => $q,
             'province_id' => $provinceId === false ? null : $provinceId,
-            'city_id'    => $cityId === false ? null : $cityId,
-            'categories' => $categories,
-            'sort'       => $sort,
+            'city_id'     => $cityId === false ? null : $cityId,
+            'categories'  => $categories,
+            'sort'        => $sort,
+            'latitude'    => $sort === 'proximity' ? $latitude : null,
+            'longitude'   => $sort === 'proximity' ? $longitude : null,
         ];
     }
 
