@@ -40,3 +40,6 @@ Mot de passe pour tous les comptes : `ConeVanille2026!`
 ## Liens
 - GitHub : https://github.com/nsrnkably/cone-vanille
 - Site en ligne : https://cone-vanille.e2595739.webdevmaisonneuve.ca/
+
+## Documentation
+- [Documentation des API](docs/api.md)
