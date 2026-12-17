@@ -1,16 +1,21 @@
 # Documentation des API
+
 Les API de Cône Vanille permettent d'effectuer certaines opérations
 sans rechargement complet de la page grâce à JavaScript et à Fetch.
 
-Les routes /api/ retournent des réponses au format JSON. Les routes hybrides peuvent également retourner du JSON lorsque le paramètre format=json est envoyé.
+Les routes `/api/` retournent des réponses au format JSON.
+Les routes hybrides peuvent également retourner du JSON lorsque
+le paramètre `format=json` est envoyé.
 
 ## 1. Validation du mot de passe
+
 **Route :** `POST /api/account/password/validate`
 
 Vérifie si un mot de passe respecte les critères de validation utilisés
 lors de l'inscription.
 
 ### Corps de la requête
+
 ```json
 {
   "password": "Exemple123"
@@ -18,6 +23,7 @@ lors de l'inscription.
 ```
 
 ### Réponse HTTP 200
+
 ```json
 {
   "valid": true,
@@ -42,6 +48,7 @@ La propriété `valid` vaut `false` lorsque le mot de passe ne respecte
 pas tous les critères.
 
 ### Réponse HTTP 400
+
 Retournée lorsque le champ `password` est absent ou n'est pas une chaîne
 de caractères.
 
@@ -54,11 +61,13 @@ de caractères.
 ```
 
 ## 2. Filtrage des villes par province
+
 **Route :** `POST /api/cities`
 
 Retourne les identifiants des villes associées à la province sélectionnée.
 
 ### Corps de la requête
+
 ```json
 {
   "province_id": 1
@@ -66,7 +75,8 @@ Retourne les identifiants des villes associées à la province sélectionnée.
 ```
 
 ### Réponse HTTP 200
-Exemple de réponse (liste abrégée):
+
+Exemple de réponse (liste abrégée) :
 
 ```json
 {
@@ -77,6 +87,7 @@ Exemple de réponse (liste abrégée):
 Un tableau vide est retourné si aucune ville ne correspond à la province.
 
 ### Réponse HTTP 400
+
 Retournée lorsque l'identifiant fourni est absent ou n'est pas un entier
 positif.
 
@@ -89,11 +100,13 @@ positif.
 ```
 
 ## 3. Recherche de crèmeries
+
 **Route :** `GET /api/stores`
 
 Retourne les crèmeries correspondant aux filtres de recherche.
 
 ### Paramètres facultatifs
+
 | Paramètre | Description |
 |---|---|
 | `q` | Texte recherché |
@@ -105,9 +118,11 @@ Retourne les crèmeries correspondant aux filtres de recherche.
 Le tri par défaut est `name`.
 
 ### Exemple de requête
+
 `GET /api/stores?q=Chaeban+Ice+Cream`
 
 ### Réponse HTTP 200
+
 ```json
 {
   "shops": [
@@ -152,6 +167,7 @@ Si aucune crèmerie ne correspond aux filtres :
 ```
 
 ### Réponse HTTP 500
+
 Retournée en cas d'erreur lors de la recherche dans la base de données.
 
 ```json
@@ -166,7 +182,8 @@ Retournée en cas d'erreur lors de la recherche dans la base de données.
 
 Ces routes fonctionnent avec et sans JavaScript.
 
-Le paramètre `format=json` est envoyé dans les données du formulaire pour demander une réponse JSON.
+Le paramètre `format=json` est envoyé dans les données du formulaire
+pour demander une réponse JSON.
 
 ### 4.1. Gestion des favoris
 
@@ -202,6 +219,16 @@ Ces opérations sont réservées aux clients connectés.
 | 401 | Utilisateur non connecté |
 | 403 | Utilisateur sans le rôle client |
 | 404 | Crèmerie introuvable |
+
+**Exemple de réponse JSON — HTTP 401**
+
+```json
+{
+  "errors": {
+    "general": "Connectez-vous pour gérer vos favoris."
+  }
+}
+```
 
 ### 4.2. Publication d'un avis
 
