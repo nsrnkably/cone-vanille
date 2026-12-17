@@ -9,7 +9,11 @@ class PasswordApiController extends Controller
         $password = is_array($input) ? ($input['password'] ?? null) : ($_POST['password'] ?? null);
 
         if (!is_string($password)) {
-            $this->json(['error' => 'Le champ « password » est requis.'], 400);
+            $this->json([
+                'errors' => [
+                    'password' => 'Le champ « password » est requis.',
+                ],
+            ], 400);
         }
 
         $this->json([
