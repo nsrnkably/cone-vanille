@@ -272,6 +272,10 @@ body.dark .auth-form__feedback:not(.is-valid) {
     color: var(--color-strawberry-red);
 }
 
+body.dark .auth-form__feedback.is-valid {
+    color: var(--color-sunny-honey);
+}
+
 body.dark .auth-card__switch a {
     color: var(--color-glacier-blue);
 }
